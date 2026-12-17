@@ -23,8 +23,14 @@
     header h1 { font-size: 1.12rem; font-weight: 700; margin-bottom: 2px; }
     header p { font-size: 0.78rem; color: #CBD5E1; }
     .container { max-width: 600px; margin: 0 auto; padding: 12px; }
-    .banner { background: #E6F4F5; border-left: 4px solid var(--accent); padding: 12px; border-radius: 8px; margin-bottom: 12px; font-size: 0.84rem; }
+    .banner { background: #E6F4F5; border-left: 4px solid var(--accent); padding: 12px; border-radius: 8px; margin-bottom: 12px; font-size: 0.84rem; transition: background 0.2s, border-color 0.2s; }
     .banner strong { color: var(--primary); display: block; margin-bottom: 4px; }
+    .banner.cleared { background: #DCFCE7; border-left-color: #16A34A; }
+    .banner.cleared strong { color: #166534; }
+    .banner.hold { background: #FEE2E2; border-left-color: #DC2626; }
+    .banner.hold strong { color: #991B1B; }
+    .banner.shoe { background: #FEF3C7; border-left-color: #D97706; }
+    .banner.shoe strong { color: #92400E; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
     .card h2 { font-size: 1rem; color: var(--primary); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .badge { background: var(--accent); color: #fff; font-size: 0.7rem; padding: 3px 8px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
@@ -77,6 +83,7 @@
     .swap-row select { flex: 1; font-size: 0.8rem; padding: 6px 8px; }
     .small { font-size: 0.78rem; color: var(--muted); }
     .safeguard { font-size: 0.82rem; background: #FEF3C7; color: #92400E; padding: 8px 10px; border-radius: 6px; margin-top: 8px; }
+    .safeguard.cleared { background: #ECFDF5; color: #065F46; }
     .ro-notice { font-size: 0.8rem; background: #F1F5F9; color: #475569; border-left: 3px solid #64748B; padding: 8px 10px; border-radius: 6px; margin-top: 8px; }
     .swap-notice { font-size: 0.78rem; background: #E0F2FE; color: #0369A1; padding: 6px 10px; border-radius: 6px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; }
   </style>
@@ -88,13 +95,13 @@
   </header>
 
   <div class="container">
-    <!-- Editable Monday Dec 21 Clearance Banner -->
+    <!-- Clearance Preset-Synced Banner -->
     <div class="banner" id="clearance-banner">
       <strong>Monday, Dec 21 Clearance Status: <span id="status-text">Pending Appointment</span></strong>
       <span id="status-note">Until rotational clearance is confirmed, favor the Air Bike (flat pedals) and keep left Peloton cleat tension loosened.</span>
     </div>
 
-    <!-- TODAY VIEW (Option C: Day Switcher + Editable Today/Future + Read-Only Past) -->
+    <!-- TODAY VIEW -->
     <div id="view-today" class="view active">
       <div class="day-nav">
         <button class="nav-btn" id="btn-prev-day" onclick="shiftSelectedDate(-1)">◀ Prev</button>
@@ -115,7 +122,7 @@
         <p style="font-size:0.86rem; margin-top:6px;" id="today-summary"></p>
         <div id="mode-notice"></div>
         <div id="swap-banner-area"></div>
-        <div class="safeguard">Start all unilateral exercises with your <strong>left leg first</strong> and match reps/weight on the right side.</div>
+        <div class="safeguard" id="dynamic-safeguard"></div>
       </div>
 
       <div class="card">
@@ -136,16 +143,16 @@
       <!-- NEXT 5 DAYS PREVIEW -->
       <div class="card">
         <h2>Next 5 Days <span class="badge badge-muted">Swap / Preview</span></h2>
-        <p class="small" style="margin-bottom:8px;">Tap <strong>Open</strong> to view or log early, or <strong>Swap with Today</strong> to rearrange your week.</p>
+        <p class="small" style="margin-bottom:8px;">Tap <strong>Open</strong> to view or log early, or <strong>Swap w/ Today</strong> to rearrange your week.</p>
         <div id="next-5-days-list"></div>
       </div>
     </div>
 
-    <!-- HISTORY VIEW (Scrollable Read-Only List Back to Dec 17, 2026) -->
+    <!-- HISTORY VIEW (Read-Only Back to Dec 17, 2026) -->
     <div id="view-history" class="view">
       <div class="card">
         <h2>Workout History <span class="badge badge-ro">Read-Only</span></h2>
-        <p class="small">All days since program start (<strong>Dec 17, 2026</strong>). Tap any day to inspect its checklist and notes in read-only mode.</p>
+        <p class="small">All days since program start (<strong>Dec 17, 2026</strong>). Tap any day to inspect its exact phase workout, checkmarks, and per-day weight/note snapshots.</p>
       </div>
       <div id="history-days-list"></div>
     </div>
@@ -178,11 +185,11 @@
     <div id="view-schedule" class="view">
       <div class="card">
         <h2>Weekly Training Rhythm</h2>
-        <div class="timeline-item"><div class="timeline-date">Monday • Commercial Gym</div>Lower Strength A (Leg press, leg ext/curl, hip abd, calf/arch)</div>
-        <div class="timeline-item"><div class="timeline-date">Tuesday • Home</div>Air Bike / Peloton Zone 2 (seated) + Rotational Core</div>
+        <div class="timeline-item"><div class="timeline-date">Monday • Commercial Gym</div>Lower Strength A (Phase-adjusted strength & arch work)</div>
+        <div class="timeline-item"><div class="timeline-date">Tuesday • Home</div>Air Bike / Peloton (Zone 2 base → intervals) + Rotational Core</div>
         <div class="timeline-item"><div class="timeline-date">Wednesday • Home / Gym</div>Upper Body (tennis shoulder/back) + Left Ankle ROM</div>
-        <div class="timeline-item"><div class="timeline-date">Thursday • Commercial Gym</div>Lower Strength B (Unilateral left-first, balance)</div>
-        <div class="timeline-item"><div class="timeline-date">Friday • Home</div>Peloton / Air Bike Tempo (or Orbea E-Bike in Phase 3+)</div>
+        <div class="timeline-item"><div class="timeline-date">Thursday • Commercial Gym</div>Lower Strength B (Unilateral left-first, balance/power)</div>
+        <div class="timeline-item"><div class="timeline-date">Friday • Home / Outdoors</div>Peloton / Air Bike Tempo (or Orbea E-Bike in Phase 3+)</div>
         <div class="timeline-item"><div class="timeline-date">Saturday • Home / Outdoors</div>Full-Body Circuit or Smooth Off-Road Trail Ride</div>
         <div class="timeline-item"><div class="timeline-date">Sunday • Recovery</div>Rest & Left-Foot Intrinsic Mobility (15–20 min)</div>
       </div>
@@ -214,16 +221,17 @@
 
       <div class="card">
         <h2>Update Monday, Dec 21 Clearance</h2>
+        <p class="small" style="margin-bottom:4px;">Selecting a preset automatically updates your top banner and daily cardio/safeguard cues.</p>
         <label class="field-label">Surgeon Clearance Status</label>
-        <select id="clearance-select">
+        <select id="clearance-select" onchange="previewClearancePresetNote()">
           <option value="Pending Appointment">Pending Appointment (Dec 21)</option>
           <option value="Boot Off – Protective Shoe">Boot Off – Supportive Shoe + Orthotic</option>
           <option value="Full Clearance – Peloton Clip-In OK">Full Clearance – Rotational/Clip-In OK</option>
           <option value="Hold – Extra Week in Boot">Hold – Extra Week in Boot</option>
         </select>
-        <label class="field-label">Custom Note / Procedure Details</label>
-        <input type="text" id="clearance-note-input" placeholder="e.g., Left calcaneal osteotomy, cleared for seated biking" />
-        <button class="btn" onclick="saveClearance()">Update Clearance Banner</button>
+        <label class="field-label">Custom Note / Procedure Details (Optional)</label>
+        <input type="text" id="clearance-note-input" placeholder="Leave blank to use preset guidance for the selected status" />
+        <button class="btn" onclick="saveClearance()">Update Clearance Banner & Safeguards</button>
       </div>
 
       <div class="card">
@@ -259,43 +267,178 @@
     const START_DATE_STR = "2026-12-17";
     const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-    const WEEKLY_PLAN = {
-      1: { title: "Commercial Gym – Lower Strength A", items: [
-        { id: "leg_press", name: "Leg Press Machine", meta: "3 × 10–12 reps • Midfoot/heel drive, 3-sec lowering" },
-        { id: "leg_ext", name: "Seated Leg Extension", meta: "3 × 12–15 reps • Zero foot load" },
-        { id: "ham_curl", name: "Seated/Lying Hamstring Curl", meta: "3 × 10–12 reps • Posterior chain" },
-        { id: "hip_abd", name: "Hip Abduction / Adduction", meta: "3 × 12–15 reps • Tennis lateral stability" },
-        { id: "seated_calf", name: "Seated Calf Raise", meta: "3 × 12–15 reps • Keep pain ≤ 2/10" },
-        { id: "short_foot", name: "Left Short-Foot Arch Holds", meta: "2 × 10 holds (5 sec) • Seated" }
-      ]},
-      2: { title: "Home – Air Bike / Peloton + Core", items: [
-        { id: "cardio_z2", name: "Air Bike (flat pedals) or Seated Peloton", meta: "20–40 min • Zone 2, low left cleat tension" },
-        { id: "pallof", name: "Band Pallof Press", meta: "3 × 10/side • Anti-rotation core" },
-        { id: "dead_bug", name: "Dead Bugs", meta: "3 × 10/side • Slow controlled exhale" }
-      ]},
-      3: { title: "Home/Gym – Upper Body & Mobility", items: [
-        { id: "db_row", name: "Supported Dumbbell Rows", meta: "3 × 10–12 reps • Posture & tennis back" },
-        { id: "chest_press", name: "DB Chest Press", meta: "3 × 10–12 reps • Seated or bench" },
-        { id: "ankle_rom", name: "Gentle Left Ankle ROM", meta: "2 × 10 circles/pumps • Pain-free range" }
-      ]},
-      4: { title: "Commercial Gym – Lower Strength B", items: [
-        { id: "unilateral_press", name: "Single-Leg Press (Start Left)", meta: "3 × 10/leg • Match left reps/weight" },
-        { id: "hip_abd_b", name: "Hip Abduction Machine", meta: "3 × 12–15 reps" },
-        { id: "balance", name: "Left-Foot Arch / Balance Prep", meta: "3 × 30 sec supported or seated" },
-        { id: "ham_b", name: "Hamstring Curl", meta: "3 × 10–12 reps" }
-      ]},
-      5: { title: "Home – Peloton / Air Bike Tempo", items: [
-        { id: "tempo_ride", name: "Air Bike or Seated Peloton Tempo", meta: "30–40 min • Moderate Zone 2–3 effort" },
-        { id: "core_rot", name: "Seated Core / Band Rotations", meta: "3 × 10/side" }
-      ]},
-      6: { title: "Home/Outdoors – Conditioning Circuit", items: [
-        { id: "circuit_ride", name: "Steady Ride (Air Bike / Peloton / E-Bike)", meta: "30–50 min • Monitor next-morning swelling" },
-        { id: "upper_circuit", name: "Light Full-Body Upper & Core", meta: "2–3 rounds • Controlled tempo" }
-      ]},
-      0: { title: "Sunday – Rest & Left-Foot Mobility", items: [
-        { id: "sun_short_foot", name: "Short-Foot Intrinsic Drills", meta: "2 × 10 holds (5 sec)" },
-        { id: "sun_stretch", name: "Gentle Calf & Hip Stretching", meta: "15–20 min • Full recovery" }
-      ]}
+    // Clearance presets synced to top banner & daily safeguard cues
+    const CLEARANCE_PRESETS = {
+      "Pending Appointment": {
+        bannerClass: "banner",
+        safeguardClass: "safeguard",
+        defaultNote: "Until rotational clearance is confirmed, favor the Air Bike (flat pedals) and keep left Peloton cleat tension loosened.",
+        safeguardHtml: "Start all unilateral exercises with your <strong>left leg first</strong> and match reps/weight on the right. Keep left Peloton cleat tension loosened until Dec 21 clearance."
+      },
+      "Boot Off – Protective Shoe": {
+        bannerClass: "banner shoe",
+        safeguardClass: "safeguard",
+        defaultNote: "Boot removed! Use supportive shoe + orthotic. Favor flat pedals (Air Bike) or very low left cleat tension while transitioning.",
+        safeguardHtml: "Start all unilateral exercises with your <strong>left leg first</strong>. Wear your supportive shoe + orthotic and avoid sudden twisting/pivoting on the left foot."
+      },
+      "Full Clearance – Peloton Clip-In OK": {
+        bannerClass: "banner cleared",
+        safeguardClass: "safeguard cleared",
+        defaultNote: "Rotational clearance confirmed! Peloton clip-in shoes are cleared as tolerated—keep cycling seated in Phase 1 and monitor next-morning swelling.",
+        safeguardHtml: "<strong>Cleared for Peloton clip-ins.</strong> Start all unilateral exercises with your <strong>left leg first</strong> and keep pain ≤ 2/10 with minimal next-morning swelling."
+      },
+      "Hold – Extra Week in Boot": {
+        bannerClass: "banner hold",
+        safeguardClass: "safeguard",
+        defaultNote: "Boot extended by surgeon. Strictly avoid clip-in unclipping torque—use Air Bike (flat pedals) or upper/core/seated machine work only.",
+        safeguardHtml: "<strong>Boot protocol active:</strong> Strictly no rotational torque on the left foot. Favor seated machines and flat-pedal Air Bike as cleared."
+      }
+    };
+
+    // P1: Dynamic Phase-Aware Exercise Plans (Phase 1 -> Phase 4)
+    const PHASE_PLANS = {
+      1: {
+        1: { title: "Commercial Gym – Lower Strength A", items: [
+          { id: "leg_press", name: "Leg Press Machine", meta: "3 × 10–12 reps • Midfoot/heel drive, 3-sec lowering" },
+          { id: "leg_ext", name: "Seated Leg Extension", meta: "3 × 12–15 reps • Zero foot load" },
+          { id: "ham_curl", name: "Seated/Lying Hamstring Curl", meta: "3 × 10–12 reps • Posterior chain" },
+          { id: "hip_abd", name: "Hip Abduction / Adduction", meta: "3 × 12–15 reps • Tennis lateral stability" },
+          { id: "seated_calf", name: "Seated Calf Raise", meta: "3 × 12–15 reps • Keep pain ≤ 2/10" },
+          { id: "short_foot", name: "Left Short-Foot Arch Holds", meta: "2 × 10 holds (5 sec) • Seated" }
+        ]},
+        2: { title: "Home – Air Bike / Peloton + Core", items: [
+          { id: "cardio_z2", name: "Air Bike (flat pedals) or Seated Peloton", meta: "20–40 min • Zone 2, seated base" },
+          { id: "pallof", name: "Band Pallof Press", meta: "3 × 10/side • Anti-rotation core" },
+          { id: "dead_bug", name: "Dead Bugs", meta: "3 × 10/side • Slow controlled exhale" }
+        ]},
+        3: { title: "Home/Gym – Upper Body & Mobility", items: [
+          { id: "db_row", name: "Supported Dumbbell Rows", meta: "3 × 10–12 reps • Posture & tennis back" },
+          { id: "chest_press", name: "DB Chest Press", meta: "3 × 10–12 reps • Seated or bench" },
+          { id: "ankle_rom", name: "Gentle Left Ankle ROM", meta: "2 × 10 circles/pumps • Pain-free range" }
+        ]},
+        4: { title: "Commercial Gym – Lower Strength B", items: [
+          { id: "unilateral_press", name: "Single-Leg Press (Start Left)", meta: "3 × 10/leg • Match left reps/weight" },
+          { id: "hip_abd_b", name: "Hip Abduction Machine", meta: "3 × 12–15 reps" },
+          { id: "balance", name: "Left-Foot Arch / Balance Prep", meta: "3 × 30 sec supported or seated" },
+          { id: "ham_b", name: "Hamstring Curl", meta: "3 × 10–12 reps" }
+        ]},
+        5: { title: "Home – Peloton / Air Bike Tempo", items: [
+          { id: "tempo_ride", name: "Air Bike or Seated Peloton Tempo", meta: "30–40 min • Moderate Zone 2–3 effort" },
+          { id: "core_rot", name: "Seated Core / Band Rotations", meta: "3 × 10/side" }
+        ]},
+        6: { title: "Home/Outdoors – Conditioning Circuit", items: [
+          { id: "circuit_ride", name: "Steady Ride (Air Bike / Peloton)", meta: "30–50 min • Monitor next-morning swelling" },
+          { id: "upper_circuit", name: "Light Full-Body Upper & Core", meta: "2–3 rounds • Controlled tempo" }
+        ]},
+        0: { title: "Sunday – Rest & Left-Foot Mobility", items: [
+          { id: "sun_short_foot", name: "Short-Foot Intrinsic Drills", meta: "2 × 10 holds (5 sec)" },
+          { id: "sun_stretch", name: "Gentle Calf & Hip Stretching", meta: "15–20 min • Full recovery" }
+        ]}
+      },
+      2: {
+        1: { title: "Commercial Gym – Lower Load A", items: [
+          { id: "p2_goblet", name: "Goblet Squat to Box", meta: "3 × 10 reps • Controlled depth, midfoot drive" },
+          { id: "p2_sl_press", name: "Single-Leg Press (Start Left)", meta: "3 × 10/leg • Match left reps/weight" },
+          { id: "p2_rdl", name: "DB Romanian Deadlift", meta: "3 × 10 reps • Posterior chain" },
+          { id: "p2_heel_raise", name: "Standing Double-Leg Heel Raise", meta: "3 × 12–15 reps • Smooth eccentric" },
+          { id: "hip_abd", name: "Hip Abduction / Adduction", meta: "3 × 12–15 reps" }
+        ]},
+        2: { title: "Home – Peloton Intervals + Core", items: [
+          { id: "p2_peloton_int", name: "Seated Peloton Intervals", meta: "3–4 × 4 min Zone 3–4 • 3 min easy spin" },
+          { id: "pallof", name: "Band Pallof Press", meta: "3 × 10/side • Anti-rotation core" },
+          { id: "dead_bug", name: "Dead Bugs", meta: "3 × 10/side" }
+        ]},
+        3: { title: "Home/Gym – Upper Body & Mobility", items: [
+          { id: "db_row", name: "Supported Dumbbell Rows", meta: "3 × 10–12 reps" },
+          { id: "chest_press", name: "DB Chest Press", meta: "3 × 10–12 reps" },
+          { id: "ankle_rom", name: "Left Ankle ROM & Arch Control", meta: "2 × 10 circles/pumps • Pain-free range" }
+        ]},
+        4: { title: "Commercial Gym – Lower Unilateral B", items: [
+          { id: "p2_sl_press_b", name: "Single-Leg Press (Start Left)", meta: "3 × 10/leg • Check left/right symmetry" },
+          { id: "p2_sl_balance", name: "Single-Leg Balance (Left Arch Lifted)", meta: "3 × 30 sec/side • Near support" },
+          { id: "p2_heel_raise_b", name: "Standing Heel Raise", meta: "3 × 12–15 reps" },
+          { id: "ham_b", name: "Hamstring Curl", meta: "3 × 10–12 reps" }
+        ]},
+        5: { title: "Home – Air Bike Steady + Surges", items: [
+          { id: "p2_air_surges", name: "Air Bike Steady + Moderate Surges", meta: "30–40 min • Flat pedals" },
+          { id: "core_rot", name: "Band Rotational Core", meta: "3 × 12/side • Tennis power" }
+        ]},
+        6: { title: "Home/Outdoors – Endurance Circuit", items: [
+          { id: "circuit_ride", name: "Steady Ride (Peloton / Air Bike)", meta: "40–50 min • Monitor next-morning swelling" },
+          { id: "upper_circuit", name: "Upper & Core Circuit", meta: "3 rounds • Controlled tempo" }
+        ]},
+        0: { title: "Sunday – Rest & Arch Recovery", items: [
+          { id: "sun_short_foot", name: "Short-Foot Intrinsic Drills", meta: "2 × 10 holds (5 sec)" },
+          { id: "sun_stretch", name: "Calf & Hip Mobility", meta: "15–20 min • Full recovery" }
+        ]}
+      },
+      3: {
+        1: { title: "Commercial Gym – Power & Ski Strength A", items: [
+          { id: "p3_split_sq", name: "Bulgarian Split Squat / Static Lunge", meta: "3 × 8–10/leg • Start left side" },
+          { id: "p3_wall_sit", name: "Wall Sit / Eccentric Leg Press", meta: "3 × 45 sec • Skiing quad endurance" },
+          { id: "p3_sl_heel", name: "Supported Single-Leg Heel Raise", meta: "3 × 8–12/side • Arch control" },
+          { id: "p3_lat_band", name: "Lateral Band Walk", meta: "3 × 10 steps/side • Tennis glutes" }
+        ]},
+        2: { title: "Home – Peloton Power Climbs + Core", items: [
+          { id: "p3_peloton_climb", name: "Peloton Seated Power Climbs", meta: "40–45 min • Higher resistance, seated" },
+          { id: "pallof", name: "Band Pallof Press", meta: "3 × 12/side" },
+          { id: "core_rot", name: "Rotational Med-Ball / Band Chop", meta: "3 × 10/side" }
+        ]},
+        3: { title: "Home/Gym – Upper Body & Mobility", items: [
+          { id: "db_row", name: "DB Rows", meta: "3 × 10–12 reps" },
+          { id: "chest_press", name: "DB Chest Press", meta: "3 × 10–12 reps" },
+          { id: "ankle_rom", name: "Ankle Dorsiflexion & Arch Mobility", meta: "10–15 min" }
+        ]},
+        4: { title: "Commercial Gym – Lateral & Eccentric B", items: [
+          { id: "p3_lat_lunge", name: "Lateral Lunge (Controlled)", meta: "3 × 8–10/side • Start left" },
+          { id: "p3_ecc_press", name: "Eccentric Leg Press (3–4 sec down)", meta: "3 × 10/leg • Ski control" },
+          { id: "p3_sl_balance", name: "Single-Leg Balance (Eyes/Head Turns)", meta: "3 × 30 sec/side" }
+        ]},
+        5: { title: "Outdoors – Orbea E-Bike (Smooth Doubletrack)", items: [
+          { id: "p3_ebike", name: "Orbea E-Bike Ride", meta: "30–50 min • Flat pedals, stiff shoe, Eco/Trail assist" },
+          { id: "sun_stretch", name: "Post-Ride Calf & Arch Stretch", meta: "10 min" }
+        ]},
+        6: { title: "Outdoors – Smooth Trail Ride or Circuit", items: [
+          { id: "p3_ebike_sat", name: "Orbea E-Bike / Peloton Ride", meta: "45–60 min • Zero arch ache next morning" },
+          { id: "upper_circuit", name: "Upper & Core Maintenance", meta: "2–3 rounds" }
+        ]},
+        0: { title: "Sunday – Rest & Left-Foot Mobility", items: [
+          { id: "sun_short_foot", name: "Short-Foot & Intrinsic Drills", meta: "2 × 10 holds" },
+          { id: "sun_stretch", name: "Full-Body Mobility", meta: "15–20 min" }
+        ]}
+      },
+      4: {
+        1: { title: "Commercial Gym – Sport Strength A", items: [
+          { id: "p4_deadlift", name: "Trap Bar / DB Deadlift or Squat", meta: "4 × 6–8 reps • Strong braced core" },
+          { id: "p4_cable_lunge", name: "Multi-Directional Cable Lunges", meta: "3 × 8/direction • Tennis base" },
+          { id: "p4_sl_heel", name: "Single-Leg Heel Raise", meta: "3 × 10–12/side • Symmetric control" }
+        ]},
+        2: { title: "Home – Conditioning & Rotational Core", items: [
+          { id: "p4_cardio", name: "Peloton / Air Bike Conditioning", meta: "40–50 min • Progressive Zone 3–4 efforts" },
+          { id: "core_rot", name: "High-Control Tennis Rotations", meta: "3 × 12/side" }
+        ]},
+        3: { title: "Home/Gym – Upper Body & Mobility", items: [
+          { id: "db_row", name: "DB Rows", meta: "3 × 10–12 reps" },
+          { id: "chest_press", name: "DB Chest Press", meta: "3 × 10–12 reps" },
+          { id: "p4_split_step", name: "Mini-Squat Split-Step Drill", meta: "3 × 30 sec • Low-impact tennis prep" }
+        ]},
+        4: { title: "Commercial Gym – Lateral Decel & Power B", items: [
+          { id: "p4_shuffle", name: "Lateral Shuffle & Smooth Decel", meta: "3 × 10 yd • Controlled stops" },
+          { id: "p3_wall_sit", name: "Weighted Wall Sit / Eccentric Press", meta: "3 × 45–60 sec • Ski prep" },
+          { id: "p4_sl_balance", name: "Single-Leg Balance (Dynamic Reach)", meta: "3 × 30 sec/side" }
+        ]},
+        5: { title: "Outdoors – Orbea E-Bike (Gentle Singletrack)", items: [
+          { id: "p4_ebike", name: "Orbea E-Bike Trail Ride", meta: "45–75 min • Gentle singletrack, flat pedals" }
+        ]},
+        6: { title: "Outdoors – Trail Ride or Sport Readiness", items: [
+          { id: "p4_sat_ride", name: "Orbea E-Bike / Light Tennis Prep", meta: "45–60 min • Monitor next-morning swelling" },
+          { id: "upper_circuit", name: "Light Upper & Core", meta: "2–3 rounds" }
+        ]},
+        0: { title: "Sunday – Rest & Recovery", items: [
+          { id: "sun_short_foot", name: "Left-Foot Intrinsic Drills", meta: "2 × 10 holds" },
+          { id: "sun_stretch", name: "Full-Body Mobility", meta: "15–20 min" }
+        ]}
+      }
     };
 
     // Date helpers (local timezone safe)
@@ -317,28 +460,42 @@
       return toDateStr(d);
     }
 
-    function getTodayStr() {
-      return toDateStr(new Date());
+    function getTodayStr() { return toDateStr(new Date()); }
+    function getMaxFutureStr() { return addDays(getTodayStr(), 5); }
+
+    function getPhaseNumber(dateObj) {
+      if (dateObj < new Date(2027, 0, 14)) return 1;
+      if (dateObj < new Date(2027, 1, 11)) return 2;
+      if (dateObj < new Date(2027, 2, 11)) return 3;
+      return 4;
     }
 
-    function getMaxFutureStr() {
-      return addDays(getTodayStr(), 5);
+    function getPhaseLabel(phaseNum) {
+      const labels = {
+        1: "Phase 1 (Wks 11–14)",
+        2: "Phase 2 (Wks 15–18)",
+        3: "Phase 3 (Wks 19–22)",
+        4: "Phase 4 (Wks 23–26)"
+      };
+      return labels[phaseNum] || "Phase 1 (Wks 11–14)";
+    }
+
+    function getPlanForDate(dateStr, planDayOverride) {
+      const dateObj = parseLocalDate(dateStr);
+      const phaseNum = getPhaseNumber(dateObj);
+      const dayIdx = (typeof planDayOverride === "number") ? planDayOverride : getEffectivePlanDay(dateStr);
+      return PHASE_PLANS[phaseNum][dayIdx];
     }
 
     let selectedDateStr = getTodayStr();
 
     // Swap map: dateStr -> dayIndex (0-6) override
     function getSwapMap() {
-      try {
-        return JSON.parse(localStorage.getItem("ffr_day_swaps") || "{}");
-      } catch (e) {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem("ffr_day_swaps") || "{}"); }
+      catch (e) { return {}; }
     }
 
-    function saveSwapMap(map) {
-      localStorage.setItem("ffr_day_swaps", JSON.stringify(map));
-    }
+    function saveSwapMap(map) { localStorage.setItem("ffr_day_swaps", JSON.stringify(map)); }
 
     function getEffectivePlanDay(dateStr) {
       const swaps = getSwapMap();
@@ -346,21 +503,28 @@
       return parseLocalDate(dateStr).getDay();
     }
 
-    function getPhase(dateObj) {
-      if (dateObj < new Date(2027, 0, 14)) return "Phase 1 (Wks 11–14)";
-      if (dateObj < new Date(2027, 1, 11)) return "Phase 2 (Wks 15–18)";
-      if (dateObj < new Date(2027, 2, 11)) return "Phase 3 (Wks 19–22)";
-      return "Phase 4 (Wks 23–26)";
+    // P1: Per-day note snapshot helper (falls back to legacy ffr_note_<id> on read if no per-day note exists)
+    function getExerciseNote(dateStr, itemId) {
+      const perDayKey = `ffr_note_${dateStr}_${itemId}`;
+      const perDayVal = localStorage.getItem(perDayKey);
+      if (perDayVal !== null) return perDayVal;
+      // Fallback only for dates before or without per-day snapshot
+      return localStorage.getItem(`ffr_note_${itemId}`) || "";
+    }
+
+    function saveExerciseNote(dateStr, itemId, val) {
+      localStorage.setItem(`ffr_note_${dateStr}_${itemId}`, val);
     }
 
     function populateSwapDropdown() {
       const sel = document.getElementById("swap-workout-select");
+      const phaseNum = getPhaseNumber(parseLocalDate(selectedDateStr));
       const currentPlanDay = getEffectivePlanDay(selectedDateStr);
       sel.innerHTML = "";
       [1,2,3,4,5,6,0].forEach(idx => {
         const opt = document.createElement("option");
         opt.value = idx;
-        opt.textContent = `${DAY_NAMES[idx]}: ${WEEKLY_PLAN[idx].title}`;
+        opt.textContent = `${DAY_NAMES[idx]}: ${PHASE_PLANS[phaseNum][idx].title}`;
         if (idx === currentPlanDay) opt.selected = true;
         sel.appendChild(opt);
       });
@@ -370,11 +534,8 @@
       const targetDayIdx = Number(document.getElementById("swap-workout-select").value);
       const map = getSwapMap();
       const defaultDayIdx = parseLocalDate(selectedDateStr).getDay();
-      if (targetDayIdx === defaultDayIdx) {
-        delete map[selectedDateStr];
-      } else {
-        map[selectedDateStr] = targetDayIdx;
-      }
+      if (targetDayIdx === defaultDayIdx) delete map[selectedDateStr];
+      else map[selectedDateStr] = targetDayIdx;
       saveSwapMap(map);
       renderSelectedDay();
       renderNext5Days();
@@ -425,11 +586,11 @@
       const todayStr = getTodayStr();
       const maxFutureStr = getMaxFutureStr();
       const dateObj = parseLocalDate(selectedDateStr);
+      const phaseNum = getPhaseNumber(dateObj);
       const isPast = selectedDateStr < todayStr;
       const isToday = selectedDateStr === todayStr;
       const isFuture = selectedDateStr > todayStr;
 
-      // Nav bar updates
       document.getElementById("btn-prev-day").disabled = (selectedDateStr <= START_DATE_STR);
       document.getElementById("btn-next-day").disabled = (selectedDateStr >= maxFutureStr);
       document.getElementById("btn-jump-today").style.display = isToday ? "none" : "inline-block";
@@ -442,20 +603,20 @@
       const planDay = getEffectivePlanDay(selectedDateStr);
       const defaultDay = dateObj.getDay();
       const isSwapped = getSwapMap().hasOwnProperty(selectedDateStr) && planDay !== defaultDay;
-      const plan = WEEKLY_PLAN[planDay];
+      const plan = getPlanForDate(selectedDateStr, planDay);
 
       document.getElementById("selected-heading").textContent = isToday
         ? "Today's Workout"
         : (isPast ? "Past Workout (Read-Only)" : "Upcoming Workout");
-      document.getElementById("today-phase-badge").textContent = getPhase(dateObj);
+      document.getElementById("today-phase-badge").textContent = getPhaseLabel(phaseNum);
       document.getElementById("today-date-label").textContent = dateObj.toDateString() + " — " + plan.title;
       document.getElementById("today-summary").textContent = "Stay between 0–2/10 discomfort during exercise. Any soreness should resolve within 24 hours.";
 
       const modeNotice = document.getElementById("mode-notice");
       if (isPast) {
-        modeNotice.innerHTML = `<div class="ro-notice"><strong>Read-Only History:</strong> Past dates from ${START_DATE_STR} onward are locked so your training log stays accurate.</div>`;
+        modeNotice.innerHTML = `<div class="ro-notice"><strong>Read-Only History:</strong> Past dates from ${START_DATE_STR} onward are locked so your training log and note snapshots stay accurate.</div>`;
       } else if (isFuture) {
-        modeNotice.innerHTML = `<div class="ro-notice" style="background:#E6F4F5; border-left-color:#007A87; color:#1B365D;"><strong>Upcoming Preview:</strong> You can check exercises off early or swap this workout with another day.</div>`;
+        modeNotice.innerHTML = `<div class="ro-notice" style="background:#E6F4F5; border-left-color:#007A87; color:#1B365D;"><strong>Upcoming Preview:</strong> Phase-adjusted workout shown automatically. You can check exercises off early or swap days.</div>`;
       } else {
         modeNotice.innerHTML = "";
       }
@@ -469,7 +630,6 @@
         swapBanner.innerHTML = "";
       }
 
-      // Render exercises (preserves existing localStorage keys: ffr_YYYY-MM-DD_itemId & ffr_note_itemId)
       const keyPrefix = "ffr_" + selectedDateStr + "_";
       const container = document.getElementById("today-exercises");
       container.innerHTML = "";
@@ -478,7 +638,7 @@
       plan.items.forEach(item => {
         const checked = localStorage.getItem(keyPrefix + item.id) === "1";
         if (checked) doneCount++;
-        const note = localStorage.getItem("ffr_note_" + item.id) || "";
+        const note = getExerciseNote(selectedDateStr, item.id);
         const div = document.createElement("div");
         div.className = "exercise-item";
         div.innerHTML = `
@@ -486,7 +646,7 @@
           <div class="ex-body">
             <div class="ex-title">${item.name}</div>
             <div class="ex-meta">${item.meta}</div>
-            <input class="ex-note" type="text" placeholder="${isPast ? 'No note saved' : 'Log weight / output / notes...'}" value="${note.replace(/"/g, '&quot;')}" ${isPast ? "disabled" : ""} oninput="localStorage.setItem('ffr_note_${item.id}', this.value)" />
+            <input class="ex-note" type="text" placeholder="${isPast ? 'No note saved for this day' : 'Log weight / output / notes for this day...'}" value="${note.replace(/"/g, '&quot;')}" ${isPast ? "disabled" : ""} oninput="saveExerciseNote('${selectedDateStr}', '${item.id}', this.value)" />
           </div>`;
         container.appendChild(div);
       });
@@ -495,7 +655,6 @@
       compBadge.textContent = `${doneCount}/${plan.items.length}`;
       compBadge.className = doneCount === plan.items.length && plan.items.length > 0 ? "badge badge-ok" : "badge badge-muted";
 
-      // Show/hide swap and reset actions
       document.getElementById("today-actions-area").style.display = isPast ? "none" : "block";
       if (!isPast) populateSwapDropdown();
     }
@@ -521,8 +680,7 @@
       for (let i = 1; i <= 5; i++) {
         const dStr = addDays(todayStr, i);
         const dObj = parseLocalDate(dStr);
-        const planDay = getEffectivePlanDay(dStr);
-        const plan = WEEKLY_PLAN[planDay];
+        const plan = getPlanForDate(dStr);
         const keyPrefix = "ffr_" + dStr + "_";
         const doneCount = plan.items.filter(it => localStorage.getItem(keyPrefix + it.id) === "1").length;
         const label = dObj.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
@@ -548,7 +706,6 @@
       const el = document.getElementById("history-days-list");
       const logs = JSON.parse(localStorage.getItem("ffr_logs") || "[]");
 
-      // Build list from today down to START_DATE_STR (reverse chronological)
       const dates = [];
       let cur = START_DATE_STR;
       while (cur <= todayStr) {
@@ -564,8 +721,7 @@
 
       el.innerHTML = dates.map(dStr => {
         const dObj = parseLocalDate(dStr);
-        const planDay = getEffectivePlanDay(dStr);
-        const plan = WEEKLY_PLAN[planDay];
+        const plan = getPlanForDate(dStr);
         const keyPrefix = "ffr_" + dStr + "_";
         const doneCount = plan.items.filter(it => localStorage.getItem(keyPrefix + it.id) === "1").length;
         const isToday = dStr === todayStr;
@@ -585,21 +741,44 @@
       }).join("");
     }
 
+    function previewClearancePresetNote() {
+      const st = document.getElementById("clearance-select").value;
+      const preset = CLEARANCE_PRESETS[st];
+      if (preset) {
+        document.getElementById("clearance-note-input").placeholder = preset.defaultNote;
+      }
+    }
+
     function saveClearance() {
       const st = document.getElementById("clearance-select").value;
-      const nt = document.getElementById("clearance-note-input").value.trim();
+      const customNote = document.getElementById("clearance-note-input").value.trim();
       localStorage.setItem("ffr_clearance_status", st);
-      if (nt) localStorage.setItem("ffr_clearance_note", nt);
+      if (customNote) {
+        localStorage.setItem("ffr_clearance_note", customNote);
+      } else {
+        localStorage.removeItem("ffr_clearance_note");
+      }
       loadClearance();
-      alert("Clearance status updated!");
+      alert("Clearance status, banner, and daily safeguards updated!");
     }
 
     function loadClearance() {
       const st = localStorage.getItem("ffr_clearance_status") || "Pending Appointment";
-      const nt = localStorage.getItem("ffr_clearance_note") || "Until rotational clearance is confirmed, favor the Air Bike (flat pedals) and keep left Peloton cleat tension loosened.";
+      const preset = CLEARANCE_PRESETS[st] || CLEARANCE_PRESETS["Pending Appointment"];
+      const savedNote = localStorage.getItem("ffr_clearance_note");
+      const displayNote = savedNote ? savedNote : preset.defaultNote;
+
+      const bannerEl = document.getElementById("clearance-banner");
+      bannerEl.className = preset.bannerClass;
       document.getElementById("status-text").textContent = st;
-      document.getElementById("status-note").textContent = nt;
+      document.getElementById("status-note").textContent = displayNote;
+
+      const sgEl = document.getElementById("dynamic-safeguard");
+      sgEl.className = preset.safeguardClass;
+      sgEl.innerHTML = preset.safeguardHtml;
+
       document.getElementById("clearance-select").value = st;
+      document.getElementById("clearance-note-input").placeholder = preset.defaultNote;
     }
 
     function saveCheckIn() {

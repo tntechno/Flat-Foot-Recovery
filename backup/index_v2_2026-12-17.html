@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Flat Foot Recovery App (Left Foot)</title>
+  <style>
+    :root {
+      --primary: #1B365D;
+      --accent: #007A87;
+      --bg: #F4F7FA;
+      --card: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --ok: #10B981;
+      --warn: #F59E0B;
+      --danger: #EF4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 84px; line-height: 1.45; }
+    header { background: var(--primary); color: #fff; padding: 16px 16px 14px; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+    header h1 { font-size: 1.12rem; font-weight: 700; margin-bottom: 2px; }
+    header p { font-size: 0.78rem; color: #CBD5E1; }
+    .container { max-width: 600px; margin: 0 auto; padding: 12px; }
+    .banner { background: #E6F4F5; border-left: 4px solid var(--accent); padding: 12px; border-radius: 8px; margin-bottom: 12px; font-size: 0.84rem; }
+    .banner strong { color: var(--primary); display: block; margin-bottom: 4px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .card h2 { font-size: 1rem; color: var(--primary); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge { background: var(--accent); color: #fff; font-size: 0.7rem; padding: 3px 8px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+    .badge-muted { background: #E2E8F0; color: var(--text); }
+    .badge-ok { background: #DCFCE7; color: #166534; }
+    .badge-ro { background: #FEF3C7; color: #92400E; }
+    .day-nav { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .nav-btn { background: #F1F5F9; color: var(--primary); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .nav-btn-today { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .nav-center { text-align: center; flex: 1; }
+    .nav-center .date-title { font-weight: 700; font-size: 0.86rem; color: var(--primary); }
+    .nav-center .date-sub { font-size: 0.72rem; color: var(--muted); }
+    .exercise-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .exercise-item:last-child { border-bottom: none; }
+    .exercise-item input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+    .exercise-item input[type="checkbox"]:disabled { cursor: not-allowed; opacity: 0.7; }
+    .ex-body { flex: 1; }
+    .ex-title { font-weight: 600; font-size: 0.92rem; }
+    .ex-meta { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .ex-note { width: 100%; margin-top: 6px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.8rem; background: #F8FAFC; }
+    .ex-note:disabled { background: #F1F5F9; color: var(--muted); }
+    .tab-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px 10px; z-index: 30; box-shadow: 0 -2px 8px rgba(0,0,0,0.05); }
+    .tab-btn { background: none; border: none; color: var(--muted); font-size: 0.68rem; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 6px; }
+    .tab-btn.active { color: var(--accent); }
+    .tab-btn span.icon { font-size: 1.15rem; }
+    .view { display: none; }
+    .view.active { display: block; }
+    label.field-label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--primary); margin: 8px 0 4px; }
+    select, input[type="text"], input[type="number"], textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.88rem; background: #fff; }
+    button.btn { background: var(--primary); color: #fff; border: none; padding: 10px 14px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; cursor: pointer; width: 100%; margin-top: 10px; }
+    button.btn-secondary { background: #E2E8F0; color: var(--text); }
+    button.btn-accent { background: var(--accent); color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; width: auto; margin-top: 0; }
+    .row-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .timeline-item { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-date { font-weight: 700; color: var(--accent); font-size: 0.8rem; }
+    .log-entry { background: #F8FAFC; border: 1px solid var(--border); border-radius: 8px; padding: 10px; margin-top: 8px; font-size: 0.82rem; }
+    .history-card { background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; transition: border-color 0.15s; }
+    .history-card:hover { border-color: var(--accent); }
+    .history-card-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .history-card-date { font-weight: 700; font-size: 0.86rem; color: var(--primary); }
+    .history-card-title { font-size: 0.8rem; color: var(--muted); }
+    .history-card-meta { font-size: 0.76rem; color: var(--text); margin-top: 4px; }
+    .upcoming-item { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: #fff; }
+    .upcoming-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .upcoming-actions { display: flex; gap: 6px; margin-top: 8px; }
+    .swap-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+    .swap-row select { flex: 1; font-size: 0.8rem; padding: 6px 8px; }
+    .small { font-size: 0.78rem; color: var(--muted); }
+    .safeguard { font-size: 0.82rem; background: #FEF3C7; color: #92400E; padding: 8px 10px; border-radius: 6px; margin-top: 8px; }
+    .ro-notice { font-size: 0.8rem; background: #F1F5F9; color: #475569; border-left: 3px solid #64748B; padding: 8px 10px; border-radius: 6px; margin-top: 8px; }
+    .swap-notice { font-size: 0.78rem; background: #E0F2FE; color: #0369A1; padding: 6px 10px; border-radius: 6px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Flat Foot Recovery (Left Foot)</h1>
+    <p id="header-sub">16-Week Strength & Return-to-Sport • Dec 17, 2026 – Apr 7, 2027</p>
+  </header>
+
+  <div class="container">
+    <!-- Editable Monday Dec 21 Clearance Banner -->
+    <div class="banner" id="clearance-banner">
+      <strong>Monday, Dec 21 Clearance Status: <span id="status-text">Pending Appointment</span></strong>
+      <span id="status-note">Until rotational clearance is confirmed, favor the Air Bike (flat pedals) and keep left Peloton cleat tension loosened.</span>
+    </div>
+
+    <!-- TODAY VIEW (Option C: Day Switcher + Editable Today/Future + Read-Only Past) -->
+    <div id="view-today" class="view active">
+      <div class="day-nav">
+        <button class="nav-btn" id="btn-prev-day" onclick="shiftSelectedDate(-1)">◀ Prev</button>
+        <div class="nav-center">
+          <div class="date-title" id="nav-date-title">Today</div>
+          <div class="date-sub" id="nav-date-sub"></div>
+        </div>
+        <button class="nav-btn nav-btn-today" id="btn-jump-today" onclick="jumpToToday()" style="display:none;">Today</button>
+        <button class="nav-btn" id="btn-next-day" onclick="shiftSelectedDate(1)">Next ▶</button>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span id="selected-heading">Today's Workout</span>
+          <span class="badge" id="today-phase-badge">Phase 1</span>
+        </h2>
+        <p class="small" id="today-date-label"></p>
+        <p style="font-size:0.86rem; margin-top:6px;" id="today-summary"></p>
+        <div id="mode-notice"></div>
+        <div id="swap-banner-area"></div>
+        <div class="safeguard">Start all unilateral exercises with your <strong>left leg first</strong> and match reps/weight on the right side.</div>
+      </div>
+
+      <div class="card">
+        <h2>
+          <span>Checklist & Weights</span>
+          <span class="badge badge-muted" id="completion-badge">0/0</span>
+        </h2>
+        <div id="today-exercises"></div>
+        <div id="today-actions-area">
+          <div class="swap-row">
+            <select id="swap-workout-select"></select>
+            <button class="btn btn-accent btn-sm" onclick="applyDaySwap()">Swap Day</button>
+          </div>
+          <button class="btn btn-secondary" onclick="resetSelectedChecks()">Reset Checkmarks for This Day</button>
+        </div>
+      </div>
+
+      <!-- NEXT 5 DAYS PREVIEW -->
+      <div class="card">
+        <h2>Next 5 Days <span class="badge badge-muted">Swap / Preview</span></h2>
+        <p class="small" style="margin-bottom:8px;">Tap <strong>Open</strong> to view or log early, or <strong>Swap with Today</strong> to rearrange your week.</p>
+        <div id="next-5-days-list"></div>
+      </div>
+    </div>
+
+    <!-- HISTORY VIEW (Scrollable Read-Only List Back to Dec 17, 2026) -->
+    <div id="view-history" class="view">
+      <div class="card">
+        <h2>Workout History <span class="badge badge-ro">Read-Only</span></h2>
+        <p class="small">All days since program start (<strong>Dec 17, 2026</strong>). Tap any day to inspect its checklist and notes in read-only mode.</p>
+      </div>
+      <div id="history-days-list"></div>
+    </div>
+
+    <!-- PHASES VIEW -->
+    <div id="view-phases" class="view">
+      <div class="card">
+        <h2>Phase 1: Foundation & Hypertrophy <span class="badge">Wks 11–14</span></h2>
+        <p class="small"><strong>Dec 17, 2026 – Jan 13, 2027</strong></p>
+        <p style="font-size:0.84rem; margin-top:6px;">• Air Bike (flat pedals): 20–30 min Zone 2<br>• Peloton (seated, low left cleat tension): 30–40 min<br>• Leg Press (3×10–12), Leg Ext/Curl (3×12–15), Hip Abd/Add (3×12–15)<br>• Seated Calf Raise + Left Short-Foot holds (2×10)</p>
+      </div>
+      <div class="card">
+        <h2>Phase 2: Load & Arch Strength <span class="badge badge-muted">Wks 15–18</span></h2>
+        <p class="small"><strong>Jan 14 – Feb 10, 2027</strong></p>
+        <p style="font-size:0.84rem; margin-top:6px;">• Peloton (seated intervals): 3–4 × 4 min Zone 3–4<br>• Goblet Squat to Box (3×10), Single-Leg Press (3×10/leg)<br>• DB RDL (3×10), Standing Double-Leg Heel Raise (3×12–15)<br>• Single-Leg Balance (3×30s, left arch lifted)</p>
+      </div>
+      <div class="card">
+        <h2>Phase 3: Off-Road Bike & Power <span class="badge badge-muted">Wks 19–22</span></h2>
+        <p class="small"><strong>Feb 11 – Mar 10, 2027</strong></p>
+        <p style="font-size:0.84rem; margin-top:6px;">• Orbea E-Bike (flat pedals, stiff shoe): 30–50 min smooth doubletrack<br>• Bulgarian Split Squat / Static Lunge (3×8–10)<br>• Wall Sit / Eccentric Leg Press (3×45s for skiing)<br>• Lateral Band Walk / Lunge (3×10/side), Supported Single-Leg Heel Raise</p>
+      </div>
+      <div class="card">
+        <h2>Phase 4: Tennis & Ski Readiness <span class="badge badge-muted">Wks 23–26</span></h2>
+        <p class="small"><strong>Mar 11 – Apr 7, 2027</strong></p>
+        <p style="font-size:0.84rem; margin-top:6px;">• Orbea E-Bike: 45–75 min, gentle singletrack<br>• Trap Bar / DB Deadlift or Squat (4×6–8)<br>• Lateral Shuffle & Smooth Decel (3×10 yd)<br>• Mini-Squat Split-Step Drill & Multi-Directional Cable Lunges</p>
+      </div>
+    </div>
+
+    <!-- WEEKLY SCHEDULE VIEW -->
+    <div id="view-schedule" class="view">
+      <div class="card">
+        <h2>Weekly Training Rhythm</h2>
+        <div class="timeline-item"><div class="timeline-date">Monday • Commercial Gym</div>Lower Strength A (Leg press, leg ext/curl, hip abd, calf/arch)</div>
+        <div class="timeline-item"><div class="timeline-date">Tuesday • Home</div>Air Bike / Peloton Zone 2 (seated) + Rotational Core</div>
+        <div class="timeline-item"><div class="timeline-date">Wednesday • Home / Gym</div>Upper Body (tennis shoulder/back) + Left Ankle ROM</div>
+        <div class="timeline-item"><div class="timeline-date">Thursday • Commercial Gym</div>Lower Strength B (Unilateral left-first, balance)</div>
+        <div class="timeline-item"><div class="timeline-date">Friday • Home</div>Peloton / Air Bike Tempo (or Orbea E-Bike in Phase 3+)</div>
+        <div class="timeline-item"><div class="timeline-date">Saturday • Home / Outdoors</div>Full-Body Circuit or Smooth Off-Road Trail Ride</div>
+        <div class="timeline-item"><div class="timeline-date">Sunday • Recovery</div>Rest & Left-Foot Intrinsic Mobility (15–20 min)</div>
+      </div>
+    </div>
+
+    <!-- TRACKER VIEW -->
+    <div id="view-tracker" class="view">
+      <div class="card">
+        <h2>Daily Swelling & Pain Check-In</h2>
+        <div class="row-grid">
+          <div>
+            <label class="field-label">Pain (0–10)</label>
+            <input type="number" id="log-pain" min="0" max="10" value="1" />
+          </div>
+          <div>
+            <label class="field-label">Morning Swelling</label>
+            <select id="log-swelling">
+              <option value="None">None</option>
+              <option value="Mild">Mild</option>
+              <option value="Moderate">Moderate</option>
+              <option value="High">High (Scale back)</option>
+            </select>
+          </div>
+        </div>
+        <label class="field-label">Notes (Peloton output, weights, foot feel)</label>
+        <input type="text" id="log-note" placeholder="e.g., 30 min Air Bike, felt strong" />
+        <button class="btn" onclick="saveCheckIn()">Save Daily Check-In</button>
+      </div>
+
+      <div class="card">
+        <h2>Update Monday, Dec 21 Clearance</h2>
+        <label class="field-label">Surgeon Clearance Status</label>
+        <select id="clearance-select">
+          <option value="Pending Appointment">Pending Appointment (Dec 21)</option>
+          <option value="Boot Off – Protective Shoe">Boot Off – Supportive Shoe + Orthotic</option>
+          <option value="Full Clearance – Peloton Clip-In OK">Full Clearance – Rotational/Clip-In OK</option>
+          <option value="Hold – Extra Week in Boot">Hold – Extra Week in Boot</option>
+        </select>
+        <label class="field-label">Custom Note / Procedure Details</label>
+        <input type="text" id="clearance-note-input" placeholder="e.g., Left calcaneal osteotomy, cleared for seated biking" />
+        <button class="btn" onclick="saveClearance()">Update Clearance Banner</button>
+      </div>
+
+      <div class="card">
+        <h2>Recent Check-Ins</h2>
+        <div id="log-history"><p class="small">No check-ins logged yet.</p></div>
+      </div>
+    </div>
+
+    <!-- TARGETS VIEW -->
+    <div id="view-targets" class="view">
+      <div class="card">
+        <h2>Return-to-Sport Calendar Targets</h2>
+        <div class="timeline-item"><div class="timeline-date">Dec 21, 2026 (Week 11)</div>Boot Removal & Shoe Transition Check</div>
+        <div class="timeline-item"><div class="timeline-date">Dec 17, 2026 – Jan 13, 2027</div>Air Bike (flat pedals) & Seated Peloton Base</div>
+        <div class="timeline-item"><div class="timeline-date">Feb 11, 2027 (Week 19 / ~4.5 mo)</div>Orbea E-Bike Smooth Off-Road Trails (Eco/Trail assist)</div>
+        <div class="timeline-item"><div class="timeline-date">Apr 7 – Apr 21, 2027 (~6 mo)</div>Light Tennis Hitting (controlled rallying, no hard sprints)</div>
+        <div class="timeline-item"><div class="timeline-date">Jun 15 – Jul 15, 2027 (Months 8–9)</div>Competitive Tennis Match Play</div>
+        <div class="timeline-item"><div class="timeline-date">Dec 2027 (2027–28 Season)</div>Alpine Skiing (custom-fitted ski boot clearance)</div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="tab-bar">
+    <button class="tab-btn active" id="tab-today" onclick="switchTab('today', this)"><span class="icon">✓</span>Today</button>
+    <button class="tab-btn" id="tab-history" onclick="switchTab('history', this)"><span class="icon">↺</span>History</button>
+    <button class="tab-btn" id="tab-phases" onclick="switchTab('phases', this)"><span class="icon">▤</span>Phases</button>
+    <button class="tab-btn" id="tab-schedule" onclick="switchTab('schedule', this)"><span class="icon">◷</span>Week</button>
+    <button class="tab-btn" id="tab-tracker" onclick="switchTab('tracker', this)"><span class="icon">✎</span>Track</button>
+    <button class="tab-btn" id="tab-targets" onclick="switchTab('targets', this)"><span class="icon">◎</span>Targets</button>
+  </nav>
+
+  <script>
+    const START_DATE_STR = "2026-12-17";
+    const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+    const WEEKLY_PLAN = {
+      1: { title: "Commercial Gym – Lower Strength A", items: [
+        { id: "leg_press", name: "Leg Press Machine", meta: "3 × 10–12 reps • Midfoot/heel drive, 3-sec lowering" },
+        { id: "leg_ext", name: "Seated Leg Extension", meta: "3 × 12–15 reps • Zero foot load" },
+        { id: "ham_curl", name: "Seated/Lying Hamstring Curl", meta: "3 × 10–12 reps • Posterior chain" },
+        { id: "hip_abd", name: "Hip Abduction / Adduction", meta: "3 × 12–15 reps • Tennis lateral stability" },
+        { id: "seated_calf", name: "Seated Calf Raise", meta: "3 × 12–15 reps • Keep pain ≤ 2/10" },
+        { id: "short_foot", name: "Left Short-Foot Arch Holds", meta: "2 × 10 holds (5 sec) • Seated" }
+      ]},
+      2: { title: "Home – Air Bike / Peloton + Core", items: [
+        { id: "cardio_z2", name: "Air Bike (flat pedals) or Seated Peloton", meta: "20–40 min • Zone 2, low left cleat tension" },
+        { id: "pallof", name: "Band Pallof Press", meta: "3 × 10/side • Anti-rotation core" },
+        { id: "dead_bug", name: "Dead Bugs", meta: "3 × 10/side • Slow controlled exhale" }
+      ]},
+      3: { title: "Home/Gym – Upper Body & Mobility", items: [
+        { id: "db_row", name: "Supported Dumbbell Rows", meta: "3 × 10–12 reps • Posture & tennis back" },
+        { id: "chest_press", name: "DB Chest Press", meta: "3 × 10–12 reps • Seated or bench" },
+        { id: "ankle_rom", name: "Gentle Left Ankle ROM", meta: "2 × 10 circles/pumps • Pain-free range" }
+      ]},
+      4: { title: "Commercial Gym – Lower Strength B", items: [
+        { id: "unilateral_press", name: "Single-Leg Press (Start Left)", meta: "3 × 10/leg • Match left reps/weight" },
+        { id: "hip_abd_b", name: "Hip Abduction Machine", meta: "3 × 12–15 reps" },
+        { id: "balance", name: "Left-Foot Arch / Balance Prep", meta: "3 × 30 sec supported or seated" },
+        { id: "ham_b", name: "Hamstring Curl", meta: "3 × 10–12 reps" }
+      ]},
+      5: { title: "Home – Peloton / Air Bike Tempo", items: [
+        { id: "tempo_ride", name: "Air Bike or Seated Peloton Tempo", meta: "30–40 min • Moderate Zone 2–3 effort" },
+        { id: "core_rot", name: "Seated Core / Band Rotations", meta: "3 × 10/side" }
+      ]},
+      6: { title: "Home/Outdoors – Conditioning Circuit", items: [
+        { id: "circuit_ride", name: "Steady Ride (Air Bike / Peloton / E-Bike)", meta: "30–50 min • Monitor next-morning swelling" },
+        { id: "upper_circuit", name: "Light Full-Body Upper & Core", meta: "2–3 rounds • Controlled tempo" }
+      ]},
+      0: { title: "Sunday – Rest & Left-Foot Mobility", items: [
+        { id: "sun_short_foot", name: "Short-Foot Intrinsic Drills", meta: "2 × 10 holds (5 sec)" },
+        { id: "sun_stretch", name: "Gentle Calf & Hip Stretching", meta: "15–20 min • Full recovery" }
+      ]}
+    };
+
+    // Date helpers (local timezone safe)
+    function toDateStr(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseLocalDate(str) {
+      const [y, m, d] = str.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function addDays(str, delta) {
+      const d = parseLocalDate(str);
+      d.setDate(d.getDate() + delta);
+      return toDateStr(d);
+    }
+
+    function getTodayStr() {
+      return toDateStr(new Date());
+    }
+
+    function getMaxFutureStr() {
+      return addDays(getTodayStr(), 5);
+    }
+
+    let selectedDateStr = getTodayStr();
+
+    // Swap map: dateStr -> dayIndex (0-6) override
+    function getSwapMap() {
+      try {
+        return JSON.parse(localStorage.getItem("ffr_day_swaps") || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveSwapMap(map) {
+      localStorage.setItem("ffr_day_swaps", JSON.stringify(map));
+    }
+
+    function getEffectivePlanDay(dateStr) {
+      const swaps = getSwapMap();
+      if (swaps.hasOwnProperty(dateStr)) return swaps[dateStr];
+      return parseLocalDate(dateStr).getDay();
+    }
+
+    function getPhase(dateObj) {
+      if (dateObj < new Date(2027, 0, 14)) return "Phase 1 (Wks 11–14)";
+      if (dateObj < new Date(2027, 1, 11)) return "Phase 2 (Wks 15–18)";
+      if (dateObj < new Date(2027, 2, 11)) return "Phase 3 (Wks 19–22)";
+      return "Phase 4 (Wks 23–26)";
+    }
+
+    function populateSwapDropdown() {
+      const sel = document.getElementById("swap-workout-select");
+      const currentPlanDay = getEffectivePlanDay(selectedDateStr);
+      sel.innerHTML = "";
+      [1,2,3,4,5,6,0].forEach(idx => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `${DAY_NAMES[idx]}: ${WEEKLY_PLAN[idx].title}`;
+        if (idx === currentPlanDay) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function applyDaySwap() {
+      const targetDayIdx = Number(document.getElementById("swap-workout-select").value);
+      const map = getSwapMap();
+      const defaultDayIdx = parseLocalDate(selectedDateStr).getDay();
+      if (targetDayIdx === defaultDayIdx) {
+        delete map[selectedDateStr];
+      } else {
+        map[selectedDateStr] = targetDayIdx;
+      }
+      saveSwapMap(map);
+      renderSelectedDay();
+      renderNext5Days();
+    }
+
+    function clearDaySwap(dateStr) {
+      const map = getSwapMap();
+      delete map[dateStr];
+      saveSwapMap(map);
+      renderSelectedDay();
+      renderNext5Days();
+    }
+
+    function swapTwoDates(dateA, dateB) {
+      const map = getSwapMap();
+      const planA = getEffectivePlanDay(dateA);
+      const planB = getEffectivePlanDay(dateB);
+      map[dateA] = planB;
+      map[dateB] = planA;
+      saveSwapMap(map);
+      renderSelectedDay();
+      renderNext5Days();
+    }
+
+    function shiftSelectedDate(delta) {
+      const next = addDays(selectedDateStr, delta);
+      if (next < START_DATE_STR || next > getMaxFutureStr()) return;
+      selectedDateStr = next;
+      renderSelectedDay();
+      renderNext5Days();
+    }
+
+    function jumpToToday() {
+      selectedDateStr = getTodayStr();
+      renderSelectedDay();
+      renderNext5Days();
+    }
+
+    function openDate(dateStr) {
+      selectedDateStr = dateStr;
+      switchTab("today", document.getElementById("tab-today"));
+      renderSelectedDay();
+      renderNext5Days();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderSelectedDay() {
+      const todayStr = getTodayStr();
+      const maxFutureStr = getMaxFutureStr();
+      const dateObj = parseLocalDate(selectedDateStr);
+      const isPast = selectedDateStr < todayStr;
+      const isToday = selectedDateStr === todayStr;
+      const isFuture = selectedDateStr > todayStr;
+
+      // Nav bar updates
+      document.getElementById("btn-prev-day").disabled = (selectedDateStr <= START_DATE_STR);
+      document.getElementById("btn-next-day").disabled = (selectedDateStr >= maxFutureStr);
+      document.getElementById("btn-jump-today").style.display = isToday ? "none" : "inline-block";
+
+      document.getElementById("nav-date-title").textContent = isToday
+        ? "Today"
+        : dateObj.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+      document.getElementById("nav-date-sub").textContent = isPast ? "Read-only history" : (isFuture ? "Upcoming (editable)" : dateObj.getFullYear());
+
+      const planDay = getEffectivePlanDay(selectedDateStr);
+      const defaultDay = dateObj.getDay();
+      const isSwapped = getSwapMap().hasOwnProperty(selectedDateStr) && planDay !== defaultDay;
+      const plan = WEEKLY_PLAN[planDay];
+
+      document.getElementById("selected-heading").textContent = isToday
+        ? "Today's Workout"
+        : (isPast ? "Past Workout (Read-Only)" : "Upcoming Workout");
+      document.getElementById("today-phase-badge").textContent = getPhase(dateObj);
+      document.getElementById("today-date-label").textContent = dateObj.toDateString() + " — " + plan.title;
+      document.getElementById("today-summary").textContent = "Stay between 0–2/10 discomfort during exercise. Any soreness should resolve within 24 hours.";
+
+      const modeNotice = document.getElementById("mode-notice");
+      if (isPast) {
+        modeNotice.innerHTML = `<div class="ro-notice"><strong>Read-Only History:</strong> Past dates from ${START_DATE_STR} onward are locked so your training log stays accurate.</div>`;
+      } else if (isFuture) {
+        modeNotice.innerHTML = `<div class="ro-notice" style="background:#E6F4F5; border-left-color:#007A87; color:#1B365D;"><strong>Upcoming Preview:</strong> You can check exercises off early or swap this workout with another day.</div>`;
+      } else {
+        modeNotice.innerHTML = "";
+      }
+
+      const swapBanner = document.getElementById("swap-banner-area");
+      if (isSwapped && !isPast) {
+        swapBanner.innerHTML = `<div class="swap-notice"><span>Swapped to <strong>${DAY_NAMES[planDay]}'s</strong> workout</span><button class="nav-btn" style="padding:3px 8px; font-size:0.72rem;" onclick="clearDaySwap('${selectedDateStr}')">Restore</button></div>`;
+      } else if (isSwapped && isPast) {
+        swapBanner.innerHTML = `<div class="swap-notice"><span>Logged using <strong>${DAY_NAMES[planDay]}'s</strong> workout</span></div>`;
+      } else {
+        swapBanner.innerHTML = "";
+      }
+
+      // Render exercises (preserves existing localStorage keys: ffr_YYYY-MM-DD_itemId & ffr_note_itemId)
+      const keyPrefix = "ffr_" + selectedDateStr + "_";
+      const container = document.getElementById("today-exercises");
+      container.innerHTML = "";
+      let doneCount = 0;
+
+      plan.items.forEach(item => {
+        const checked = localStorage.getItem(keyPrefix + item.id) === "1";
+        if (checked) doneCount++;
+        const note = localStorage.getItem("ffr_note_" + item.id) || "";
+        const div = document.createElement("div");
+        div.className = "exercise-item";
+        div.innerHTML = `
+          <input type="checkbox" ${checked ? "checked" : ""} ${isPast ? "disabled" : ""} onchange="toggleCheck('${keyPrefix + item.id}', this.checked)" />
+          <div class="ex-body">
+            <div class="ex-title">${item.name}</div>
+            <div class="ex-meta">${item.meta}</div>
+            <input class="ex-note" type="text" placeholder="${isPast ? 'No note saved' : 'Log weight / output / notes...'}" value="${note.replace(/"/g, '&quot;')}" ${isPast ? "disabled" : ""} oninput="localStorage.setItem('ffr_note_${item.id}', this.value)" />
+          </div>`;
+        container.appendChild(div);
+      });
+
+      const compBadge = document.getElementById("completion-badge");
+      compBadge.textContent = `${doneCount}/${plan.items.length}`;
+      compBadge.className = doneCount === plan.items.length && plan.items.length > 0 ? "badge badge-ok" : "badge badge-muted";
+
+      // Show/hide swap and reset actions
+      document.getElementById("today-actions-area").style.display = isPast ? "none" : "block";
+      if (!isPast) populateSwapDropdown();
+    }
+
+    function toggleCheck(key, isChecked) {
+      localStorage.setItem(key, isChecked ? "1" : "0");
+      renderSelectedDay();
+      renderNext5Days();
+    }
+
+    function resetSelectedChecks() {
+      const prefix = "ffr_" + selectedDateStr + "_";
+      Object.keys(localStorage).forEach(k => { if (k.startsWith(prefix)) localStorage.removeItem(k); });
+      renderSelectedDay();
+      renderNext5Days();
+    }
+
+    function renderNext5Days() {
+      const todayStr = getTodayStr();
+      const el = document.getElementById("next-5-days-list");
+      el.innerHTML = "";
+
+      for (let i = 1; i <= 5; i++) {
+        const dStr = addDays(todayStr, i);
+        const dObj = parseLocalDate(dStr);
+        const planDay = getEffectivePlanDay(dStr);
+        const plan = WEEKLY_PLAN[planDay];
+        const keyPrefix = "ffr_" + dStr + "_";
+        const doneCount = plan.items.filter(it => localStorage.getItem(keyPrefix + it.id) === "1").length;
+        const label = dObj.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+
+        const card = document.createElement("div");
+        card.className = "upcoming-item";
+        card.innerHTML = `
+          <div class="upcoming-head">
+            <span class="history-card-date">${label}</span>
+            <span class="badge ${doneCount === plan.items.length ? 'badge-ok' : 'badge-muted'}">${doneCount}/${plan.items.length}</span>
+          </div>
+          <div class="history-card-title">${plan.title}</div>
+          <div class="upcoming-actions">
+            <button class="nav-btn" style="flex:1;" onclick="openDate('${dStr}')">Open</button>
+            <button class="nav-btn nav-btn-today" style="flex:1;" onclick="swapTwoDates('${todayStr}', '${dStr}')">Swap w/ Today</button>
+          </div>`;
+        el.appendChild(card);
+      }
+    }
+
+    function renderHistoryList() {
+      const todayStr = getTodayStr();
+      const el = document.getElementById("history-days-list");
+      const logs = JSON.parse(localStorage.getItem("ffr_logs") || "[]");
+
+      // Build list from today down to START_DATE_STR (reverse chronological)
+      const dates = [];
+      let cur = START_DATE_STR;
+      while (cur <= todayStr) {
+        dates.push(cur);
+        cur = addDays(cur, 1);
+      }
+      dates.reverse();
+
+      if (!dates.length) {
+        el.innerHTML = `<div class="card"><p class="small">No history yet.</p></div>`;
+        return;
+      }
+
+      el.innerHTML = dates.map(dStr => {
+        const dObj = parseLocalDate(dStr);
+        const planDay = getEffectivePlanDay(dStr);
+        const plan = WEEKLY_PLAN[planDay];
+        const keyPrefix = "ffr_" + dStr + "_";
+        const doneCount = plan.items.filter(it => localStorage.getItem(keyPrefix + it.id) === "1").length;
+        const isToday = dStr === todayStr;
+        const formatted = dObj.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
+        const localeDate = dObj.toLocaleDateString();
+        const matchingLog = logs.find(l => l.date === localeDate);
+
+        return `
+          <div class="history-card" onclick="openDate('${dStr}')">
+            <div class="history-card-head">
+              <span class="history-card-date">${formatted}${isToday ? " (Today)" : ""}</span>
+              <span class="badge ${doneCount === plan.items.length ? 'badge-ok' : 'badge-muted'}">${doneCount}/${plan.items.length} done</span>
+            </div>
+            <div class="history-card-title">${plan.title}</div>
+            ${matchingLog ? `<div class="history-card-meta">Pain: <strong>${matchingLog.pain}/10</strong> • Swelling: <strong>${matchingLog.swelling}</strong>${matchingLog.note ? " — " + matchingLog.note : ""}</div>` : ""}
+          </div>`;
+      }).join("");
+    }
+
+    function saveClearance() {
+      const st = document.getElementById("clearance-select").value;
+      const nt = document.getElementById("clearance-note-input").value.trim();
+      localStorage.setItem("ffr_clearance_status", st);
+      if (nt) localStorage.setItem("ffr_clearance_note", nt);
+      loadClearance();
+      alert("Clearance status updated!");
+    }
+
+    function loadClearance() {
+      const st = localStorage.getItem("ffr_clearance_status") || "Pending Appointment";
+      const nt = localStorage.getItem("ffr_clearance_note") || "Until rotational clearance is confirmed, favor the Air Bike (flat pedals) and keep left Peloton cleat tension loosened.";
+      document.getElementById("status-text").textContent = st;
+      document.getElementById("status-note").textContent = nt;
+      document.getElementById("clearance-select").value = st;
+    }
+
+    function saveCheckIn() {
+      const pain = document.getElementById("log-pain").value;
+      const swelling = document.getElementById("log-swelling").value;
+      const note = document.getElementById("log-note").value.trim();
+      const entry = { date: new Date().toLocaleDateString(), pain, swelling, note };
+      const logs = JSON.parse(localStorage.getItem("ffr_logs") || "[]");
+      logs.unshift(entry);
+      localStorage.setItem("ffr_logs", JSON.stringify(logs.slice(0, 60)));
+      document.getElementById("log-note").value = "";
+      renderLogs();
+      renderHistoryList();
+    }
+
+    function renderLogs() {
+      const logs = JSON.parse(localStorage.getItem("ffr_logs") || "[]");
+      const el = document.getElementById("log-history");
+      if (!logs.length) { el.innerHTML = '<p class="small">No check-ins logged yet.</p>'; return; }
+      el.innerHTML = logs.map(l => `<div class="log-entry"><strong>${l.date}</strong> • Pain: ${l.pain}/10 • Swelling: ${l.swelling}${l.note ? "<br>" + l.note : ""}</div>`).join("");
+    }
+
+    function switchTab(name, btn) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("view-" + name).classList.add("active");
+      if (btn) btn.classList.add("active");
+      if (name === "history") renderHistoryList();
+    }
+
+    loadClearance();
+    renderSelectedDay();
+    renderNext5Days();
+    renderHistoryList();
+    renderLogs();
+  </script>
+</body>
+</html>
