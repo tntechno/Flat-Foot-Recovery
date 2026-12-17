@@ -58,7 +58,7 @@
     .timer-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
     .timer-btn { background: #E6F4F5; color: var(--primary); border: 1px solid #B6DCE0; border-radius: 6px; padding: 5px 12px; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: background 0.15s, color 0.15s; }
     .timer-btn.running { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .timer-display { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 0.92rem; color: var(--primary); min-width: 50px; text-align: right; }
+    .timer-display { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 0.92rem; color: var(--primary); min-width: 56px; text-align: right; }
     .timer-display.done { color: #16A34A; }
     .timer-progress-wrap { width: 100%; height: 10px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-top: 10px; }
     .timer-progress-bar { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.2s linear, background-color 0.2s ease; }
@@ -149,19 +149,13 @@
         <div class="safeguard" id="dynamic-safeguard"></div>
       </div>
 
-      <!-- Visual Rest & Hold Timer Card (Option C: Clean Numeric Buttons + Progress Bar) -->
+      <!-- Visual Hold & Rest Timer Card (Dynamic presets matching today's suggested times + Audio Chime) -->
       <div class="card" id="quick-timer-card">
         <h2>
           <span>Hold & Rest Timer <span class="badge" id="global-timer-badge" style="display:none;"></span></span>
           <span class="timer-display" id="global-timer-display">00:00</span>
         </h2>
-        <div class="timer-row">
-          <button class="timer-btn" onclick="startGlobalTimer(5, '5s', null)">5s</button>
-          <button class="timer-btn" onclick="startGlobalTimer(30, '30s', null)">30s</button>
-          <button class="timer-btn" onclick="startGlobalTimer(45, '45s', null)">45s</button>
-          <button class="timer-btn" onclick="startGlobalTimer(60, '60s', null)">60s</button>
-          <button class="timer-btn" onclick="stopGlobalTimer()" style="background:#F1F5F9; border-color:#CBD5E1;">Stop</button>
-        </div>
+        <div class="timer-row" id="global-timer-presets"></div>
         <div class="timer-progress-wrap" aria-label="Timer progress">
           <div class="timer-progress-bar" id="global-timer-bar"></div>
         </div>
@@ -363,147 +357,160 @@
     const PHASE_PLANS = {
       1: {
         1: { title: "Commercial Gym – Lower Strength A", items: [
-          { id: "leg_press", name: "Leg Press Machine", meta: "3 × 10–12 reps • Midfoot/heel drive, 3-sec lowering" },
-          { id: "leg_ext", name: "Seated Leg Extension", meta: "3 × 12–15 reps • Zero foot load" },
-          { id: "ham_curl", name: "Seated/Lying Hamstring Curl", meta: "3 × 10–12 reps • Posterior chain" },
-          { id: "hip_abd", name: "Hip Abduction / Adduction", meta: "3 × 12–15 reps • Tennis lateral stability" },
-          { id: "seated_calf", name: "Seated Calf Raise", meta: "3 × 12–15 reps • Keep pain ≤ 2/10" },
-          { id: "short_foot", name: "Left Short-Foot Arch Holds", meta: "2 × 10 holds (5 sec) • Seated", timer: 5 }
+          { id: "leg_press", name: "Leg Press Machine", meta: "3 × 10–12 reps • 90s rest • Midfoot/heel drive, 3-sec lowering", timer: 90 },
+          { id: "leg_ext", name: "Seated Leg Extension", meta: "3 × 12–15 reps • 60s rest • Zero foot load", timer: 60 },
+          { id: "ham_curl", name: "Seated/Lying Hamstring Curl", meta: "3 × 10–12 reps • 60s rest • Posterior chain", timer: 60 },
+          { id: "hip_abd", name: "Hip Abduction / Adduction", meta: "3 × 12–15 reps • 60s rest • Tennis lateral stability", timer: 60 },
+          { id: "seated_calf", name: "Seated Calf Raise", meta: "3 × 12–15 reps • 60s rest • Keep pain ≤ 2/10", timer: 60 },
+          { id: "short_foot", name: "Left Short-Foot Arch Holds", meta: "2 × 10 holds • 5s hold • Seated", timer: 5 }
         ]},
         2: { title: "Home – Air Bike / Peloton + Core", items: [
-          { id: "cardio_z2", name: "Air Bike (flat pedals) or Seated Peloton", meta: "20–40 min • Zone 2, seated base" },
-          { id: "pallof", name: "Band Pallof Press", meta: "3 × 10/side • Anti-rotation core" },
-          { id: "dead_bug", name: "Dead Bugs", meta: "3 × 10/side • Slow controlled exhale" }
+          { id: "cardio_z2", name: "Air Bike (flat pedals) or Seated Peloton", meta: "20–40 min • Zone 2, seated base", timer: 1200 },
+          { id: "pallof", name: "Band Pallof Press", meta: "3 × 10/side • 45s rest • Anti-rotation core", timer: 45 },
+          { id: "dead_bug", name: "Dead Bugs", meta: "3 × 10/side • 45s rest • Slow controlled exhale", timer: 45 }
         ]},
         3: { title: "Home/Gym – Upper Body & Mobility", items: [
-          { id: "db_row", name: "Supported Dumbbell Rows", meta: "3 × 10–12 reps • Posture & tennis back" },
-          { id: "chest_press", name: "DB Chest Press", meta: "3 × 10–12 reps • Seated or bench" },
-          { id: "ankle_rom", name: "Gentle Left Ankle ROM", meta: "2 × 10 circles/pumps • Pain-free range" }
+          { id: "db_row", name: "Supported Dumbbell Rows", meta: "3 × 10–12 reps • 60s rest • Posture & tennis back", timer: 60 },
+          { id: "chest_press", name: "DB Chest Press", meta: "3 × 10–12 reps • 60s rest • Seated or bench", timer: 60 },
+          { id: "ankle_rom", name: "Gentle Left Ankle ROM", meta: "2 × 10 circles/pumps • 30s per side • Pain-free range", timer: 30 }
         ]},
         4: { title: "Commercial Gym – Lower Strength B", items: [
-          { id: "unilateral_press", name: "Single-Leg Press (Start Left)", meta: "3 × 10/leg • Match left reps/weight" },
-          { id: "hip_abd_b", name: "Hip Abduction Machine", meta: "3 × 12–15 reps" },
-          { id: "balance", name: "Left-Foot Arch / Balance Prep", meta: "3 × 30 sec supported or seated", timer: 30 },
-          { id: "ham_b", name: "Hamstring Curl", meta: "3 × 10–12 reps" }
+          { id: "unilateral_press", name: "Single-Leg Press (Start Left)", meta: "3 × 10/leg • 60s rest • Match left reps/weight", timer: 60 },
+          { id: "hip_abd_b", name: "Hip Abduction Machine", meta: "3 × 12–15 reps • 60s rest", timer: 60 },
+          { id: "balance", name: "Left-Foot Arch / Balance Prep", meta: "3 × 30s hold • Supported or seated", timer: 30 },
+          { id: "ham_b", name: "Hamstring Curl", meta: "3 × 10–12 reps • 60s rest", timer: 60 }
         ]},
         5: { title: "Home – Peloton / Air Bike Tempo", items: [
-          { id: "tempo_ride", name: "Air Bike or Seated Peloton Tempo", meta: "30–40 min • Moderate Zone 2–3 effort" },
-          { id: "core_rot", name: "Seated Core / Band Rotations", meta: "3 × 10/side" }
+          { id: "tempo_ride", name: "Air Bike or Seated Peloton Tempo", meta: "30–40 min • Moderate Zone 2–3 effort", timer: 1800 },
+          { id: "core_rot", name: "Seated Core / Band Rotations", meta: "3 × 10/side • 45s rest", timer: 45 }
         ]},
         6: { title: "Home/Outdoors – Conditioning Circuit", items: [
-          { id: "circuit_ride", name: "Steady Ride (Air Bike / Peloton)", meta: "30–50 min • Monitor next-morning swelling" },
-          { id: "upper_circuit", name: "Light Full-Body Upper & Core", meta: "2–3 rounds • Controlled tempo" }
+          { id: "circuit_ride", name: "Steady Ride (Air Bike / Peloton)", meta: "30–50 min • Monitor next-morning swelling", timer: 1800 },
+          { id: "upper_circuit", name: "Light Full-Body Upper & Core", meta: "2–3 rounds • 60s rest • Controlled tempo", timer: 60 }
         ]},
         0: { title: "Sunday – Rest & Left-Foot Mobility", items: [
-          { id: "sun_short_foot", name: "Short-Foot Intrinsic Drills", meta: "2 × 10 holds (5 sec)", timer: 5 },
-          { id: "sun_stretch", name: "Gentle Calf & Hip Stretching", meta: "15–20 min • Full recovery" }
+          { id: "sun_short_foot", name: "Short-Foot Intrinsic Drills", meta: "2 × 10 holds • 5s hold", timer: 5 },
+          { id: "sun_stretch", name: "Gentle Calf & Hip Stretching", meta: "15–20 min • 30s holds • Full recovery", timer: 30 }
         ]}
       },
       2: {
         1: { title: "Commercial Gym – Lower Load A", items: [
-          { id: "p2_goblet", name: "Goblet Squat to Box", meta: "3 × 10 reps • Controlled depth, midfoot drive" },
-          { id: "p2_sl_press", name: "Single-Leg Press (Start Left)", meta: "3 × 10/leg • Match left reps/weight" },
-          { id: "p2_rdl", name: "DB Romanian Deadlift", meta: "3 × 10 reps • Posterior chain" },
-          { id: "p2_heel_raise", name: "Standing Double-Leg Heel Raise", meta: "3 × 12–15 reps • Smooth eccentric" },
-          { id: "hip_abd", name: "Hip Abduction / Adduction", meta: "3 × 12–15 reps" }
+          { id: "p2_goblet", name: "Goblet Squat to Box", meta: "3 × 10 reps • 90s rest • Controlled depth, midfoot drive", timer: 90 },
+          { id: "p2_sl_press", name: "Single-Leg Press (Start Left)", meta: "3 × 10/leg • 60s rest • Match left reps/weight", timer: 60 },
+          { id: "p2_rdl", name: "DB Romanian Deadlift", meta: "3 × 10 reps • 60s rest • Posterior chain", timer: 60 },
+          { id: "p2_heel_raise", name: "Standing Double-Leg Heel Raise", meta: "3 × 12–15 reps • 60s rest • Smooth eccentric", timer: 60 },
+          { id: "hip_abd", name: "Hip Abduction / Adduction", meta: "3 × 12–15 reps • 60s rest", timer: 60 }
         ]},
         2: { title: "Home – Peloton Intervals + Core", items: [
-          { id: "p2_peloton_int", name: "Seated Peloton Intervals", meta: "3–4 × 4 min Zone 3–4 • 3 min easy spin" },
-          { id: "pallof", name: "Band Pallof Press", meta: "3 × 10/side • Anti-rotation core" },
-          { id: "dead_bug", name: "Dead Bugs", meta: "3 × 10/side" }
+          { id: "p2_peloton_int", name: "Seated Peloton Intervals", meta: "3–4 × 4 min Zone 3–4 • 3 min easy spin", timer: 240 },
+          { id: "pallof", name: "Band Pallof Press", meta: "3 × 10/side • 45s rest • Anti-rotation core", timer: 45 },
+          { id: "dead_bug", name: "Dead Bugs", meta: "3 × 10/side • 45s rest", timer: 45 }
         ]},
         3: { title: "Home/Gym – Upper Body & Mobility", items: [
-          { id: "db_row", name: "Supported Dumbbell Rows", meta: "3 × 10–12 reps" },
-          { id: "chest_press", name: "DB Chest Press", meta: "3 × 10–12 reps" },
-          { id: "ankle_rom", name: "Left Ankle ROM & Arch Control", meta: "2 × 10 circles/pumps • Pain-free range" }
+          { id: "db_row", name: "Supported Dumbbell Rows", meta: "3 × 10–12 reps • 60s rest", timer: 60 },
+          { id: "chest_press", name: "DB Chest Press", meta: "3 × 10–12 reps • 60s rest", timer: 60 },
+          { id: "ankle_rom", name: "Left Ankle ROM & Arch Control", meta: "2 × 10 circles/pumps • 30s per side • Pain-free range", timer: 30 }
         ]},
         4: { title: "Commercial Gym – Lower Unilateral B", items: [
-          { id: "p2_sl_press_b", name: "Single-Leg Press (Start Left)", meta: "3 × 10/leg • Check left/right symmetry" },
-          { id: "p2_sl_balance", name: "Single-Leg Balance (Left Arch Lifted)", meta: "3 × 30 sec/side • Near support", timer: 30 },
-          { id: "p2_heel_raise_b", name: "Standing Heel Raise", meta: "3 × 12–15 reps" },
-          { id: "ham_b", name: "Hamstring Curl", meta: "3 × 10–12 reps" }
+          { id: "p2_sl_press_b", name: "Single-Leg Press (Start Left)", meta: "3 × 10/leg • 60s rest • Check left/right symmetry", timer: 60 },
+          { id: "p2_sl_balance", name: "Single-Leg Balance (Left Arch Lifted)", meta: "3 × 30s hold/side • Near support", timer: 30 },
+          { id: "p2_heel_raise_b", name: "Standing Heel Raise", meta: "3 × 12–15 reps • 60s rest", timer: 60 },
+          { id: "ham_b", name: "Hamstring Curl", meta: "3 × 10–12 reps • 60s rest", timer: 60 }
         ]},
         5: { title: "Home – Air Bike Steady + Surges", items: [
-          { id: "p2_air_surges", name: "Air Bike Steady + Moderate Surges", meta: "30–40 min • Flat pedals" },
-          { id: "core_rot", name: "Band Rotational Core", meta: "3 × 12/side • Tennis power" }
+          { id: "p2_air_surges", name: "Air Bike Steady + Moderate Surges", meta: "30–40 min • Flat pedals", timer: 1800 },
+          { id: "core_rot", name: "Band Rotational Core", meta: "3 × 12/side • 45s rest • Tennis power", timer: 45 }
         ]},
         6: { title: "Home/Outdoors – Endurance Circuit", items: [
-          { id: "circuit_ride", name: "Steady Ride (Peloton / Air Bike)", meta: "40–50 min • Monitor next-morning swelling" },
-          { id: "upper_circuit", name: "Upper & Core Circuit", meta: "3 rounds • Controlled tempo" }
+          { id: "circuit_ride", name: "Steady Ride (Peloton / Air Bike)", meta: "40–50 min • Monitor next-morning swelling", timer: 2400 },
+          { id: "upper_circuit", name: "Upper & Core Circuit", meta: "3 rounds • 60s rest • Controlled tempo", timer: 60 }
         ]},
         0: { title: "Sunday – Rest & Arch Recovery", items: [
-          { id: "sun_short_foot", name: "Short-Foot Intrinsic Drills", meta: "2 × 10 holds (5 sec)", timer: 5 },
-          { id: "sun_stretch", name: "Calf & Hip Mobility", meta: "15–20 min • Full recovery" }
+          { id: "sun_short_foot", name: "Short-Foot Intrinsic Drills", meta: "2 × 10 holds • 5s hold", timer: 5 },
+          { id: "sun_stretch", name: "Calf & Hip Mobility", meta: "15–20 min • 30s holds • Full recovery", timer: 30 }
         ]}
       },
       3: {
         1: { title: "Commercial Gym – Power & Ski Strength A", items: [
-          { id: "p3_split_sq", name: "Bulgarian Split Squat / Static Lunge", meta: "3 × 8–10/leg • Start left side" },
-          { id: "p3_wall_sit", name: "Wall Sit / Eccentric Leg Press", meta: "3 × 45 sec • Skiing quad endurance", timer: 45 },
-          { id: "p3_sl_heel", name: "Supported Single-Leg Heel Raise", meta: "3 × 8–12/side • Arch control" },
-          { id: "p3_lat_band", name: "Lateral Band Walk", meta: "3 × 10 steps/side • Tennis glutes" }
+          { id: "p3_split_sq", name: "Bulgarian Split Squat / Static Lunge", meta: "3 × 8–10/leg • 90s rest • Start left side", timer: 90 },
+          { id: "p3_wall_sit", name: "Wall Sit / Eccentric Leg Press", meta: "3 × 45s hold • Skiing quad endurance", timer: 45 },
+          { id: "p3_sl_heel", name: "Supported Single-Leg Heel Raise", meta: "3 × 8–12/side • 60s rest • Arch control", timer: 60 },
+          { id: "p3_lat_band", name: "Lateral Band Walk", meta: "3 × 10 steps/side • 45s rest • Tennis glutes", timer: 45 }
         ]},
         2: { title: "Home – Peloton Power Climbs + Core", items: [
-          { id: "p3_peloton_climb", name: "Peloton Seated Power Climbs", meta: "40–45 min • Higher resistance, seated" },
-          { id: "pallof", name: "Band Pallof Press", meta: "3 × 12/side" },
-          { id: "core_rot", name: "Rotational Med-Ball / Band Chop", meta: "3 × 10/side" }
+          { id: "p3_peloton_climb", name: "Peloton Seated Power Climbs", meta: "40–45 min • Higher resistance, seated", timer: 2400 },
+          { id: "pallof", name: "Band Pallof Press", meta: "3 × 12/side • 45s rest", timer: 45 },
+          { id: "core_rot", name: "Rotational Med-Ball / Band Chop", meta: "3 × 10/side • 45s rest", timer: 45 }
         ]},
         3: { title: "Home/Gym – Upper Body & Mobility", items: [
-          { id: "db_row", name: "DB Rows", meta: "3 × 10–12 reps" },
-          { id: "chest_press", name: "DB Chest Press", meta: "3 × 10–12 reps" },
-          { id: "ankle_rom", name: "Ankle Dorsiflexion & Arch Mobility", meta: "10–15 min" }
+          { id: "db_row", name: "DB Rows", meta: "3 × 10–12 reps • 60s rest", timer: 60 },
+          { id: "chest_press", name: "DB Chest Press", meta: "3 × 10–12 reps • 60s rest", timer: 60 },
+          { id: "ankle_rom", name: "Ankle Dorsiflexion & Arch Mobility", meta: "10–15 min • 30s holds", timer: 30 }
         ]},
         4: { title: "Commercial Gym – Lateral & Eccentric B", items: [
-          { id: "p3_lat_lunge", name: "Lateral Lunge (Controlled)", meta: "3 × 8–10/side • Start left" },
-          { id: "p3_ecc_press", name: "Eccentric Leg Press (3–4 sec down)", meta: "3 × 10/leg • Ski control" },
-          { id: "p3_sl_balance", name: "Single-Leg Balance (Eyes/Head Turns)", meta: "3 × 30 sec/side", timer: 30 }
+          { id: "p3_lat_lunge", name: "Lateral Lunge (Controlled)", meta: "3 × 8–10/side • 60s rest • Start left", timer: 60 },
+          { id: "p3_ecc_press", name: "Eccentric Leg Press (3–4 sec down)", meta: "3 × 10/leg • 90s rest • Ski control", timer: 90 },
+          { id: "p3_sl_balance", name: "Single-Leg Balance (Eyes/Head Turns)", meta: "3 × 30s hold/side", timer: 30 }
         ]},
         5: { title: "Outdoors – Orbea E-Bike (Smooth Doubletrack)", items: [
-          { id: "p3_ebike", name: "Orbea E-Bike Ride", meta: "30–50 min • Flat pedals, stiff shoe, Eco/Trail assist" },
-          { id: "sun_stretch", name: "Post-Ride Calf & Arch Stretch", meta: "10 min" }
+          { id: "p3_ebike", name: "Orbea E-Bike Ride", meta: "30–50 min • Flat pedals, stiff shoe, Eco/Trail assist", timer: 1800 },
+          { id: "sun_stretch", name: "Post-Ride Calf & Arch Stretch", meta: "10 min • 30s holds", timer: 30 }
         ]},
         6: { title: "Outdoors – Smooth Trail Ride or Circuit", items: [
-          { id: "p3_ebike_sat", name: "Orbea E-Bike / Peloton Ride", meta: "45–60 min • Zero arch ache next morning" },
-          { id: "upper_circuit", name: "Upper & Core Maintenance", meta: "2–3 rounds" }
+          { id: "p3_ebike_sat", name: "Orbea E-Bike / Peloton Ride", meta: "45–60 min • Zero arch ache next morning", timer: 2700 },
+          { id: "upper_circuit", name: "Upper & Core Maintenance", meta: "2–3 rounds • 60s rest", timer: 60 }
         ]},
         0: { title: "Sunday – Rest & Left-Foot Mobility", items: [
-          { id: "sun_short_foot", name: "Short-Foot & Intrinsic Drills", meta: "2 × 10 holds (5 sec)", timer: 5 },
-          { id: "sun_stretch", name: "Full-Body Mobility", meta: "15–20 min" }
+          { id: "sun_short_foot", name: "Short-Foot & Intrinsic Drills", meta: "2 × 10 holds • 5s hold", timer: 5 },
+          { id: "sun_stretch", name: "Full-Body Mobility", meta: "15–20 min • 30s holds", timer: 30 }
         ]}
       },
       4: {
         1: { title: "Commercial Gym – Sport Strength A", items: [
-          { id: "p4_deadlift", name: "Trap Bar / DB Deadlift or Squat", meta: "4 × 6–8 reps • Strong braced core" },
-          { id: "p4_cable_lunge", name: "Multi-Directional Cable Lunges", meta: "3 × 8/direction • Tennis base" },
-          { id: "p4_sl_heel", name: "Single-Leg Heel Raise", meta: "3 × 10–12/side • Symmetric control" }
+          { id: "p4_deadlift", name: "Trap Bar / DB Deadlift or Squat", meta: "4 × 6–8 reps • 90s rest • Strong braced core", timer: 90 },
+          { id: "p4_cable_lunge", name: "Multi-Directional Cable Lunges", meta: "3 × 8/direction • 60s rest • Tennis base", timer: 60 },
+          { id: "p4_sl_heel", name: "Single-Leg Heel Raise", meta: "3 × 10–12/side • 60s rest • Symmetric control", timer: 60 }
         ]},
         2: { title: "Home – Conditioning & Rotational Core", items: [
-          { id: "p4_cardio", name: "Peloton / Air Bike Conditioning", meta: "40–50 min • Progressive Zone 3–4 efforts" },
-          { id: "core_rot", name: "High-Control Tennis Rotations", meta: "3 × 12/side" }
+          { id: "p4_cardio", name: "Peloton / Air Bike Conditioning", meta: "40–50 min • Progressive Zone 3–4 efforts", timer: 2400 },
+          { id: "core_rot", name: "High-Control Tennis Rotations", meta: "3 × 12/side • 45s rest", timer: 45 }
         ]},
         3: { title: "Home/Gym – Upper Body & Mobility", items: [
-          { id: "db_row", name: "DB Rows", meta: "3 × 10–12 reps" },
-          { id: "chest_press", name: "DB Chest Press", meta: "3 × 10–12 reps" },
-          { id: "p4_split_step", name: "Mini-Squat Split-Step Drill", meta: "3 × 30 sec • Low-impact tennis prep", timer: 30 }
+          { id: "db_row", name: "DB Rows", meta: "3 × 10–12 reps • 60s rest", timer: 60 },
+          { id: "chest_press", name: "DB Chest Press", meta: "3 × 10–12 reps • 60s rest", timer: 60 },
+          { id: "p4_split_step", name: "Mini-Squat Split-Step Drill", meta: "3 × 30s • Low-impact tennis prep", timer: 30 }
         ]},
         4: { title: "Commercial Gym – Lateral Decel & Power B", items: [
-          { id: "p4_shuffle", name: "Lateral Shuffle & Smooth Decel", meta: "3 × 10 yd • Controlled stops" },
-          { id: "p3_wall_sit", name: "Weighted Wall Sit / Eccentric Press", meta: "3 × 45–60 sec • Ski prep", timer: 60 },
-          { id: "p4_sl_balance", name: "Single-Leg Balance (Dynamic Reach)", meta: "3 × 30 sec/side", timer: 30 }
+          { id: "p4_shuffle", name: "Lateral Shuffle & Smooth Decel", meta: "3 × 10 yd • 60s rest • Controlled stops", timer: 60 },
+          { id: "p3_wall_sit", name: "Weighted Wall Sit / Eccentric Press", meta: "3 × 60s hold • Ski prep", timer: 60 },
+          { id: "p4_sl_balance", name: "Single-Leg Balance (Dynamic Reach)", meta: "3 × 30s hold/side", timer: 30 }
         ]},
         5: { title: "Outdoors – Orbea E-Bike (Gentle Singletrack)", items: [
-          { id: "p4_ebike", name: "Orbea E-Bike Trail Ride", meta: "45–75 min • Gentle singletrack, flat pedals" }
+          { id: "p4_ebike", name: "Orbea E-Bike Trail Ride", meta: "45–75 min • Gentle singletrack, flat pedals", timer: 2700 }
         ]},
         6: { title: "Outdoors – Trail Ride or Sport Readiness", items: [
-          { id: "p4_sat_ride", name: "Orbea E-Bike / Light Tennis Prep", meta: "45–60 min • Monitor next-morning swelling" },
-          { id: "upper_circuit", name: "Light Upper & Core", meta: "2–3 rounds" }
+          { id: "p4_sat_ride", name: "Orbea E-Bike / Light Tennis Prep", meta: "45–60 min • Monitor next-morning swelling", timer: 2700 },
+          { id: "upper_circuit", name: "Light Upper & Core", meta: "2–3 rounds • 60s rest", timer: 60 }
         ]},
         0: { title: "Sunday – Rest & Recovery", items: [
-          { id: "sun_short_foot", name: "Left-Foot Intrinsic Drills", meta: "2 × 10 holds (5 sec)", timer: 5 },
-          { id: "sun_stretch", name: "Full-Body Mobility", meta: "15–20 min" }
+          { id: "sun_short_foot", name: "Left-Foot Intrinsic Drills", meta: "2 × 10 holds • 5s hold", timer: 5 },
+          { id: "sun_stretch", name: "Full-Body Mobility", meta: "15–20 min • 30s holds", timer: 30 }
         ]}
       }
     };
+
+    // Format seconds cleanly for buttons (e.g., 5s, 30s, 90s, 4m, 20m)
+    function formatPresetLabel(sec) {
+      if (sec >= 120 && sec % 60 === 0) return `${sec / 60}m`;
+      return `${sec}s`;
+    }
+
+    // Format seconds for countdown display (MM:SS or HH:MM:SS if >= 1 hour)
+    function formatTimer(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
 
     // Date helpers
     function toDateStr(d) {
@@ -562,27 +569,74 @@
       localStorage.setItem(`ffr_note_${dateStr}_${itemId}`, val);
     }
 
-    // Visual Hold & Rest Timer (Option C: Clean Numeric Buttons + Progress Bar)
+    // Web Audio API "End of Time" Chime (works offline on Android Chrome / Pixel 10 Pro)
+    let audioCtx = null;
+    function unlockAudio() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+      } catch (e) {}
+    }
+
+    function playEndOfTimeChime() {
+      try {
+        unlockAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const notes = [880, 880, 1174.66]; // A5, A5, D6 crisp end-of-time chime
+        notes.forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.22);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.22);
+          gain.gain.exponentialRampToValueAtTime(0.35, now + idx * 0.22 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.22 + 0.2);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + idx * 0.22);
+          osc.stop(now + idx * 0.22 + 0.21);
+        });
+      } catch (e) {}
+    }
+
+    // Render top Hold & Rest Timer preset buttons matching the selected day's suggested times
+    function renderGlobalTimerPresets(plan) {
+      const container = document.getElementById("global-timer-presets");
+      const timeSet = new Set();
+      if (plan && plan.items) {
+        plan.items.forEach(item => {
+          if (item.timer && item.timer > 0) timeSet.add(item.timer);
+        });
+      }
+      // Fallback defaults if a day has no times
+      if (timeSet.size === 0) [5, 30, 45, 60].forEach(t => timeSet.add(t));
+      const sorted = Array.from(timeSet).sort((a, b) => a - b);
+
+      container.innerHTML = sorted.map(sec => {
+        const lbl = formatPresetLabel(sec);
+        return `<button class="timer-btn" onclick="startGlobalTimer(${sec}, '${lbl}', null)">${lbl}</button>`;
+      }).join("") + `<button class="timer-btn" onclick="stopGlobalTimer()" style="background:#F1F5F9; border-color:#CBD5E1;">Stop</button>`;
+    }
+
+    // Visual Hold & Rest Timer (Option C: Progress Bar + Live Inline Button Countdown + Audio Chime)
     let globalTimerInterval = null;
     let globalTimerRemaining = 0;
     let globalTimerTotal = 0;
     let activeInlineItemId = null;
     let activeInlineDefaultSec = 0;
 
-    function formatTimer(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, "0");
-      const s = String(sec % 60).padStart(2, "0");
-      return `${m}:${s}`;
-    }
-
     function resetInlineTimerButtons() {
       document.querySelectorAll(".timer-btn[data-item-id]").forEach(btn => {
         btn.classList.remove("running");
-        btn.textContent = `⏱ Start ${btn.dataset.sec}s Timer`;
+        btn.textContent = `⏱ ${formatPresetLabel(Number(btn.dataset.sec))}`;
       });
     }
 
     function startGlobalTimer(seconds, label, itemId) {
+      unlockAudio();
       stopGlobalTimer();
       globalTimerTotal = seconds;
       globalTimerRemaining = seconds;
@@ -604,7 +658,7 @@
         const inlineBtn = document.querySelector(`.timer-btn[data-item-id="${activeInlineItemId}"]`);
         if (inlineBtn) {
           inlineBtn.classList.add("running");
-          inlineBtn.textContent = `⏱ ${globalTimerRemaining}s left…`;
+          inlineBtn.textContent = `⏱ ${formatTimer(globalTimerRemaining)}`;
         }
       }
 
@@ -623,9 +677,10 @@
             const inlineBtn = document.querySelector(`.timer-btn[data-item-id="${activeInlineItemId}"]`);
             if (inlineBtn) {
               inlineBtn.classList.remove("running");
-              inlineBtn.textContent = `✓ Done (${activeInlineDefaultSec}s)`;
+              inlineBtn.textContent = `✓ Done`;
             }
           }
+          playEndOfTimeChime();
           if (navigator.vibrate) navigator.vibrate([150, 80, 150]);
         } else {
           display.textContent = formatTimer(globalTimerRemaining);
@@ -634,7 +689,7 @@
           if (activeInlineItemId) {
             const inlineBtn = document.querySelector(`.timer-btn[data-item-id="${activeInlineItemId}"]`);
             if (inlineBtn) {
-              inlineBtn.textContent = `⏱ ${globalTimerRemaining}s left…`;
+              inlineBtn.textContent = `⏱ ${formatTimer(globalTimerRemaining)}`;
             }
           }
         }
@@ -888,6 +943,9 @@
         swapBanner.innerHTML = "";
       }
 
+      // Sync global timer preset buttons to today's suggested times
+      if (!isPast) renderGlobalTimerPresets(plan);
+
       const keyPrefix = "ffr_" + selectedDateStr + "_";
       const container = document.getElementById("today-exercises");
       container.innerHTML = "";
@@ -898,7 +956,7 @@
         if (checked) doneCount++;
         const note = getExerciseNote(selectedDateStr, item.id);
         const timerBtn = (!isPast && item.timer)
-          ? `<div class="timer-row"><button class="timer-btn" data-item-id="${item.id}" data-sec="${item.timer}" onclick="startGlobalTimer(${item.timer}, '${item.name.replace(/'/g, "\\'")}', '${item.id}')">⏱ Start ${item.timer}s Timer</button></div>`
+          ? `<div class="timer-row"><button class="timer-btn" data-item-id="${item.id}" data-sec="${item.timer}" onclick="startGlobalTimer(${item.timer}, '${formatPresetLabel(item.timer)}', '${item.id}')">⏱ ${formatPresetLabel(item.timer)}</button></div>`
           : "";
         const div = document.createElement("div");
         div.className = "exercise-item";

@@ -4,17 +4,19 @@ Ideas and potential enhancements for `index.html` (`tntechno/Flat-Foot-Recovery`
 
 ---
 
+## Shipped (v7 — 2026-12-17 • Suggested Times + Audio Chime)
+- [x] **Suggested Times on Every Exercise:** Added suggested rest, hold, and ride durations across all 4 phases.
+- [x] **Synced Timer Presets:** The Hold & Rest Timer bar automatically reflects the suggested times for the selected day's workout.
+- [x] **Audio "End of Time" Chime:** Built-in offline Web Audio API 3-tone chime plays when any timer finishes (with vibration fallback).
+
 ## Shipped (v6 — 2026-12-17 • Clean Timer Buttons)
-- [x] **Clean Timer Button Labels:** Simplified preset buttons to `5s`, `30s`, `45s`, `60s`, and `Stop` (removed descriptive words).
+- [x] **Clean Timer Button Labels:** Numeric-only preset buttons (`5s`, `30s`, `45s`, `60s`, `Stop`).
 
 ## Shipped (v5 — 2026-12-17 • Visual Timer Option C)
-- [x] **Horizontal Progress Bar:** Animated countdown bar inside the Hold & Rest Timer card (turns green and pulses when complete).
-- [x] **Live Inline Button Countdown:** Exercise timer buttons highlight and count down live (`⏱ Xs left…` → `✓ Done`).
-- [x] **Clean Minimal Text:** Removed idle helper sentence under timer presets.
+- [x] **Horizontal Progress Bar** & **Live Inline Button Countdown**.
 
 ## Shipped (v4 — 2026-12-17 • P2 Chart + All P3 Complete)
-- [x] **Pain & Swelling Trend Chart (P2):** Inline SVG chart of last 14 check-ins with 0–2/10 target zone.
-- [x] **Built-In Rest & Hold Timer (P3)**
+- [x] **Pain & Swelling Trend Chart (P2)**
 - [x] **Weekly Adherence Summary (P3)**
 - [x] **Auto-Advance Check-In Prompt (P3)**
 
@@ -24,10 +26,7 @@ Ideas and potential enhancements for `index.html` (`tntechno/Flat-Foot-Recovery`
 - [x] **Clearance Preset Sync**
 
 ## Shipped (v2 — 2026-12-17)
-- [x] **Day Switcher Bar (`◀ Prev | Today | Next ▶`)**
-- [x] **Read-Only History Tab**
-- [x] **Next 5 Days Preview**
-- [x] **Swap Workout Days**
+- [x] **Day Switcher Bar (`◀ Prev | Today | Next ▶`)**, **Read-Only History Tab**, **Next 5 Days Preview**, **Swap Workout Days**.
 
 ---
 

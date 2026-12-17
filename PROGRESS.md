@@ -15,7 +15,11 @@
 - **2026-12-17 — App Upgrade (v3 / P1 Complete):** Shipped Dynamic Phase-Aware Exercises, Per-Day Weight & Note Snapshots, and Clearance Preset Sync.
 - **2026-12-17 — App Upgrade (v4 / P2 Chart + All P3 Complete):** Shipped 14-Day Pain & Swelling Trend Chart, Built-In Hold/Rest Timer, Weekly Adherence Summary, and Auto-Advance Check-In Prompt.
 - **2026-12-17 — App Upgrade (v5 / Visual Timer Option C):** Added smooth horizontal progress bar, live inline button countdowns, and removed idle helper text.
-- **2026-12-17 — App Upgrade (v6 / Clean Timer Buttons):** Archived v5 files to `backup/` first, then stripped descriptions from timer preset buttons (`5s`, `30s`, `45s`, `60s`, `Stop`).
+- **2026-12-17 — App Upgrade (v6 / Clean Timer Buttons):** Stripped descriptions from timer preset buttons (`5s`, `30s`, `45s`, `60s`, `Stop`).
+- **2026-12-17 — App Upgrade (v7 / Suggested Exercise Times + Audio Chime):** Archived v6 files to `backup/` first, then shipped:
+  1. **Suggested Times on Every Exercise** across Phases 1–4 (`meta` text + inline `⏱` timer button for rest, holds, or cardio duration).
+  2. **Dynamic Timer Presets** matching the selected day's exact suggested times (`5s`, `30s`, `45s`, `60s`, `90s`, `4m`, `20m`, `30m`, etc.).
+  3. **Audio "End of Time" Chime** via offline Web Audio API (3-tone chime when countdown reaches `DONE`, paired with vibration).
 
 ---
 
