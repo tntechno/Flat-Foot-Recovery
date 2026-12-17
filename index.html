@@ -56,9 +56,17 @@
     .ex-note { width: 100%; margin-top: 6px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.8rem; background: #F8FAFC; }
     .ex-note:disabled { background: #F1F5F9; color: var(--muted); }
     .timer-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
-    .timer-btn { background: #E6F4F5; color: var(--primary); border: 1px solid #B6DCE0; border-radius: 6px; padding: 4px 8px; font-size: 0.74rem; font-weight: 600; cursor: pointer; }
+    .timer-btn { background: #E6F4F5; color: var(--primary); border: 1px solid #B6DCE0; border-radius: 6px; padding: 5px 9px; font-size: 0.76rem; font-weight: 600; cursor: pointer; transition: background 0.15s, color 0.15s; }
     .timer-btn.running { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .timer-display { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.82rem; color: var(--primary); min-width: 44px; }
+    .timer-display { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 0.92rem; color: var(--primary); min-width: 50px; text-align: right; }
+    .timer-display.done { color: #16A34A; }
+    .timer-progress-wrap { width: 100%; height: 10px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-top: 10px; }
+    .timer-progress-bar { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.2s linear, background-color 0.2s ease; }
+    .timer-progress-bar.done { background: #16A34A; animation: timerPulse 0.9s ease-in-out 2; }
+    @keyframes timerPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
     .tab-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px 10px; z-index: 30; box-shadow: 0 -2px 8px rgba(0,0,0,0.05); }
     .tab-btn { background: none; border: none; color: var(--muted); font-size: 0.68rem; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 4px 6px; }
     .tab-btn.active { color: var(--accent); }
@@ -114,7 +122,7 @@
       <span id="status-note">Until rotational clearance is confirmed, favor the Air Bike (flat pedals) and keep left Peloton cleat tension loosened.</span>
     </div>
 
-    <!-- P3: Auto-Advance Next-Morning Check-In Prompt -->
+    <!-- Auto-Advance Next-Morning Check-In Prompt -->
     <div id="checkin-prompt-area"></div>
 
     <!-- TODAY VIEW -->
@@ -141,20 +149,22 @@
         <div class="safeguard" id="dynamic-safeguard"></div>
       </div>
 
-      <!-- P3: Built-In Rest & Hold Timer Card -->
+      <!-- Visual Rest & Hold Timer Card (Option C: Progress Bar + Minimal Text) -->
       <div class="card" id="quick-timer-card">
         <h2>
-          <span>Quick Hold & Rest Timer</span>
+          <span>Hold & Rest Timer <span class="badge" id="global-timer-badge" style="display:none;"></span></span>
           <span class="timer-display" id="global-timer-display">00:00</span>
         </h2>
         <div class="timer-row">
-          <button class="timer-btn" onclick="startGlobalTimer(5, '5s Short-Foot Hold')">5s Hold</button>
-          <button class="timer-btn" onclick="startGlobalTimer(30, '30s Balance')">30s Balance</button>
-          <button class="timer-btn" onclick="startGlobalTimer(45, '45s Wall Sit')">45s Wall Sit</button>
-          <button class="timer-btn" onclick="startGlobalTimer(60, '60s Rest')">60s Rest</button>
+          <button class="timer-btn" onclick="startGlobalTimer(5, '5s Hold', null)">5s Hold</button>
+          <button class="timer-btn" onclick="startGlobalTimer(30, '30s Balance', null)">30s Balance</button>
+          <button class="timer-btn" onclick="startGlobalTimer(45, '45s Wall Sit', null)">45s Wall Sit</button>
+          <button class="timer-btn" onclick="startGlobalTimer(60, '60s Rest', null)">60s Rest</button>
           <button class="timer-btn" onclick="stopGlobalTimer()" style="background:#F1F5F9; border-color:#CBD5E1;">Stop</button>
         </div>
-        <p class="small" id="global-timer-label" style="margin-top:4px;">Tap any preset to start countdown.</p>
+        <div class="timer-progress-wrap" aria-label="Timer progress">
+          <div class="timer-progress-bar" id="global-timer-bar"></div>
+        </div>
       </div>
 
       <div class="card">
@@ -180,9 +190,8 @@
       </div>
     </div>
 
-    <!-- HISTORY VIEW (Read-Only Back to Dec 17, 2026 + P3 Weekly Adherence Summary) -->
+    <!-- HISTORY VIEW (Read-Only Back to Dec 17, 2026 + Weekly Adherence Summary) -->
     <div id="view-history" class="view">
-      <!-- P3: Weekly Adherence Summary Card -->
       <div class="card">
         <h2>Weekly Adherence <span class="badge badge-ok" id="adherence-week-range">This Week</span></h2>
         <div class="adherence-stats">
@@ -239,7 +248,7 @@
       </div>
     </div>
 
-    <!-- TRACKER VIEW (Includes P2 14-Day Pain & Swelling Trend Chart) -->
+    <!-- TRACKER VIEW (Includes 14-Day Pain & Swelling Trend Chart) -->
     <div id="view-tracker" class="view">
       <div class="card">
         <h2>Daily Swelling & Pain Check-In</h2>
@@ -263,7 +272,6 @@
         <button class="btn" onclick="saveCheckIn()">Save Daily Check-In</button>
       </div>
 
-      <!-- P2: 14-Day Pain & Swelling Trend Chart -->
       <div class="card">
         <h2>Pain & Swelling Trend <span class="badge badge-muted">Last 14 Check-Ins</span></h2>
         <p class="small">Target: keep left-foot pain <strong>0–2/10</strong> and morning swelling minimal (None/Mild).</p>
@@ -554,9 +562,12 @@
       localStorage.setItem(`ffr_note_${dateStr}_${itemId}`, val);
     }
 
-    // P3: Global Hold & Rest Timer
+    // Visual Hold & Rest Timer (Option C: Progress Bar + Live Inline Button Countdown)
     let globalTimerInterval = null;
     let globalTimerRemaining = 0;
+    let globalTimerTotal = 0;
+    let activeInlineItemId = null;
+    let activeInlineDefaultSec = 0;
 
     function formatTimer(sec) {
       const m = String(Math.floor(sec / 60)).padStart(2, "0");
@@ -564,22 +575,68 @@
       return `${m}:${s}`;
     }
 
-    function startGlobalTimer(seconds, label) {
+    function resetInlineTimerButtons() {
+      document.querySelectorAll(".timer-btn[data-item-id]").forEach(btn => {
+        btn.classList.remove("running");
+        btn.textContent = `⏱ Start ${btn.dataset.sec}s Timer`;
+      });
+    }
+
+    function startGlobalTimer(seconds, label, itemId) {
       stopGlobalTimer();
+      globalTimerTotal = seconds;
       globalTimerRemaining = seconds;
+      activeInlineItemId = itemId || null;
+      activeInlineDefaultSec = seconds;
+
       const display = document.getElementById("global-timer-display");
-      const lbl = document.getElementById("global-timer-label");
+      const badge = document.getElementById("global-timer-badge");
+      const bar = document.getElementById("global-timer-bar");
+
+      display.classList.remove("done");
       display.textContent = formatTimer(globalTimerRemaining);
-      lbl.textContent = `Running: ${label}`;
+      badge.style.display = "inline-block";
+      badge.textContent = label;
+      bar.classList.remove("done");
+      bar.style.width = "100%";
+
+      if (activeInlineItemId) {
+        const inlineBtn = document.querySelector(`.timer-btn[data-item-id="${activeInlineItemId}"]`);
+        if (inlineBtn) {
+          inlineBtn.classList.add("running");
+          inlineBtn.textContent = `⏱ ${globalTimerRemaining}s left…`;
+        }
+      }
+
       globalTimerInterval = setInterval(() => {
         globalTimerRemaining--;
         if (globalTimerRemaining <= 0) {
-          stopGlobalTimer();
+          if (globalTimerInterval) {
+            clearInterval(globalTimerInterval);
+            globalTimerInterval = null;
+          }
           display.textContent = "DONE";
-          lbl.textContent = `Finished: ${label}`;
+          display.classList.add("done");
+          bar.style.width = "0%";
+          bar.classList.add("done");
+          if (activeInlineItemId) {
+            const inlineBtn = document.querySelector(`.timer-btn[data-item-id="${activeInlineItemId}"]`);
+            if (inlineBtn) {
+              inlineBtn.classList.remove("running");
+              inlineBtn.textContent = `✓ Done (${activeInlineDefaultSec}s)`;
+            }
+          }
           if (navigator.vibrate) navigator.vibrate([150, 80, 150]);
         } else {
           display.textContent = formatTimer(globalTimerRemaining);
+          const pct = Math.max(0, (globalTimerRemaining / globalTimerTotal) * 100);
+          bar.style.width = `${pct}%`;
+          if (activeInlineItemId) {
+            const inlineBtn = document.querySelector(`.timer-btn[data-item-id="${activeInlineItemId}"]`);
+            if (inlineBtn) {
+              inlineBtn.textContent = `⏱ ${globalTimerRemaining}s left…`;
+            }
+          }
         }
       }, 1000);
     }
@@ -589,11 +646,19 @@
         clearInterval(globalTimerInterval);
         globalTimerInterval = null;
       }
-      document.getElementById("global-timer-display").textContent = "00:00";
-      document.getElementById("global-timer-label").textContent = "Tap any preset to start countdown.";
+      activeInlineItemId = null;
+      const display = document.getElementById("global-timer-display");
+      const badge = document.getElementById("global-timer-badge");
+      const bar = document.getElementById("global-timer-bar");
+      display.textContent = "00:00";
+      display.classList.remove("done");
+      badge.style.display = "none";
+      bar.classList.remove("done");
+      bar.style.width = "0%";
+      resetInlineTimerButtons();
     }
 
-    // P3: Auto-Advance Next-Morning Check-In Prompt
+    // Auto-Advance Next-Morning Check-In Prompt
     function renderCheckInPrompt() {
       const todayStr = getTodayStr();
       const el = document.getElementById("checkin-prompt-area");
@@ -601,7 +666,6 @@
 
       const yesterdayStr = addDays(todayStr, -1);
       const yDay = getEffectivePlanDay(yesterdayStr);
-      // Lower Strength (Mon=1, Thu=4) or Long Ride/Circuit (Sat=6)
       const isLoadDay = [1, 4, 6].includes(yDay);
       const todayLocale = parseLocalDate(todayStr).toLocaleDateString();
       const logs = JSON.parse(localStorage.getItem("ffr_logs") || "[]");
@@ -622,10 +686,10 @@
       }
     }
 
-    // P3: Weekly Adherence Summary (Mon–Sun of current week)
+    // Weekly Adherence Summary
     function renderWeeklyAdherence() {
       const todayObj = new Date();
-      const dayOfWeek = todayObj.getDay(); // 0=Sun, 1=Mon
+      const dayOfWeek = todayObj.getDay();
       const diffToMon = (dayOfWeek === 0) ? -6 : (1 - dayOfWeek);
       const monStr = addDays(getTodayStr(), diffToMon);
 
@@ -651,7 +715,7 @@
       document.getElementById("adherence-bar-fill").style.width = `${pct}%`;
     }
 
-    // P2: 14-Day Pain & Swelling Trend Chart (Inline SVG)
+    // 14-Day Pain & Swelling Trend Chart
     function renderTrendChart() {
       const container = document.getElementById("trend-chart-container");
       const rawLogs = JSON.parse(localStorage.getItem("ffr_logs") || "[]");
@@ -678,7 +742,6 @@
       const targetY = yPain(2).toFixed(1);
 
       let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="150" role="img" aria-label="Pain and swelling trend chart">`;
-      // Grid & target line (pain = 2/10)
       svg += `<rect x="${padL}" y="${targetY}" width="${plotW}" height="${(padT + plotH - targetY).toFixed(1)}" fill="#DCFCE7" opacity="0.45" />`;
       svg += `<line x1="${padL}" y1="${targetY}" x2="${w - padR}" y2="${targetY}" stroke="#16A34A" stroke-dasharray="4 3" stroke-width="1" />`;
       svg += `<text x="2" y="${Number(targetY) + 3}" font-size="9" fill="#166534">2</text>`;
@@ -835,7 +898,7 @@
         if (checked) doneCount++;
         const note = getExerciseNote(selectedDateStr, item.id);
         const timerBtn = (!isPast && item.timer)
-          ? `<div class="timer-row"><button class="timer-btn" onclick="startGlobalTimer(${item.timer}, '${item.name.replace(/'/g, "\\'")}')">⏱ Start ${item.timer}s Timer</button></div>`
+          ? `<div class="timer-row"><button class="timer-btn" data-item-id="${item.id}" data-sec="${item.timer}" onclick="startGlobalTimer(${item.timer}, '${item.name.replace(/'/g, "\\'")}', '${item.id}')">⏱ Start ${item.timer}s Timer</button></div>`
           : "";
         const div = document.createElement("div");
         div.className = "exercise-item";
