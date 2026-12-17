@@ -56,7 +56,7 @@
     .ex-note { width: 100%; margin-top: 6px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.8rem; background: #F8FAFC; }
     .ex-note:disabled { background: #F1F5F9; color: var(--muted); }
     .timer-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
-    .timer-btn { background: #E6F4F5; color: var(--primary); border: 1px solid #B6DCE0; border-radius: 6px; padding: 5px 9px; font-size: 0.76rem; font-weight: 600; cursor: pointer; transition: background 0.15s, color 0.15s; }
+    .timer-btn { background: #E6F4F5; color: var(--primary); border: 1px solid #B6DCE0; border-radius: 6px; padding: 5px 12px; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: background 0.15s, color 0.15s; }
     .timer-btn.running { background: var(--accent); color: #fff; border-color: var(--accent); }
     .timer-display { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 0.92rem; color: var(--primary); min-width: 50px; text-align: right; }
     .timer-display.done { color: #16A34A; }
@@ -149,17 +149,17 @@
         <div class="safeguard" id="dynamic-safeguard"></div>
       </div>
 
-      <!-- Visual Rest & Hold Timer Card (Option C: Progress Bar + Minimal Text) -->
+      <!-- Visual Rest & Hold Timer Card (Option C: Clean Numeric Buttons + Progress Bar) -->
       <div class="card" id="quick-timer-card">
         <h2>
           <span>Hold & Rest Timer <span class="badge" id="global-timer-badge" style="display:none;"></span></span>
           <span class="timer-display" id="global-timer-display">00:00</span>
         </h2>
         <div class="timer-row">
-          <button class="timer-btn" onclick="startGlobalTimer(5, '5s Hold', null)">5s Hold</button>
-          <button class="timer-btn" onclick="startGlobalTimer(30, '30s Balance', null)">30s Balance</button>
-          <button class="timer-btn" onclick="startGlobalTimer(45, '45s Wall Sit', null)">45s Wall Sit</button>
-          <button class="timer-btn" onclick="startGlobalTimer(60, '60s Rest', null)">60s Rest</button>
+          <button class="timer-btn" onclick="startGlobalTimer(5, '5s', null)">5s</button>
+          <button class="timer-btn" onclick="startGlobalTimer(30, '30s', null)">30s</button>
+          <button class="timer-btn" onclick="startGlobalTimer(45, '45s', null)">45s</button>
+          <button class="timer-btn" onclick="startGlobalTimer(60, '60s', null)">60s</button>
           <button class="timer-btn" onclick="stopGlobalTimer()" style="background:#F1F5F9; border-color:#CBD5E1;">Stop</button>
         </div>
         <div class="timer-progress-wrap" aria-label="Timer progress">
@@ -562,7 +562,7 @@
       localStorage.setItem(`ffr_note_${dateStr}_${itemId}`, val);
     }
 
-    // Visual Hold & Rest Timer (Option C: Progress Bar + Live Inline Button Countdown)
+    // Visual Hold & Rest Timer (Option C: Clean Numeric Buttons + Progress Bar)
     let globalTimerInterval = null;
     let globalTimerRemaining = 0;
     let globalTimerTotal = 0;

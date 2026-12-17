@@ -14,10 +14,8 @@
 - **2026-12-17 — App Upgrade (v2):** Added day switcher (`◀ Prev | Today | Next ▶`), read-only **History** tab back to Dec 17, 2026, **Next 5 Days** preview, and workout **Swap Day / Swap w/ Today** controls.
 - **2026-12-17 — App Upgrade (v3 / P1 Complete):** Shipped Dynamic Phase-Aware Exercises, Per-Day Weight & Note Snapshots, and Clearance Preset Sync.
 - **2026-12-17 — App Upgrade (v4 / P2 Chart + All P3 Complete):** Shipped 14-Day Pain & Swelling Trend Chart, Built-In Hold/Rest Timer, Weekly Adherence Summary, and Auto-Advance Check-In Prompt.
-- **2026-12-17 — App Upgrade (v5 / Visual Timer Option C):** Archived v4 files to `backup/` first, then upgraded timers with:
-  1. **Smooth Horizontal Progress Bar** (shrinks 100% → 0% and pulses green on `DONE`).
-  2. **Live Inline Button Countdown** (`⏱ Xs left…` directly on the tapped exercise button, switching to `✓ Done`).
-  3. **Minimal Timer Header Text** (removed idle `"Tap any preset..."` helper sentence).
+- **2026-12-17 — App Upgrade (v5 / Visual Timer Option C):** Added smooth horizontal progress bar, live inline button countdowns, and removed idle helper text.
+- **2026-12-17 — App Upgrade (v6 / Clean Timer Buttons):** Archived v5 files to `backup/` first, then stripped descriptions from timer preset buttons (`5s`, `30s`, `45s`, `60s`, `Stop`).
 
 ---
 
