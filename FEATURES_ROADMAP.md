@@ -4,12 +4,17 @@ Ideas and potential enhancements for `index.html` (`tntechno/Flat-Foot-Recovery`
 
 ---
 
-## Shipped (v10 — 2026-12-27 • Boot Off / Clearance Controls Removed)
-- [x] **Removed Boot & Clearance UI/Criteria:** Removed the top Dec 21 clearance banner, the clearance dropdown/card in **Track**, the Dec 21 boot-removal row in **Targets**, and pre-clearance loosened-cleat text in exercise details.
-- [x] **Clean Local Storage:** Automatically clears obsolete `ffr_clearance_status` and `ffr_clearance_note` keys while preserving all workout checkmarks, notes, swaps, and check-ins.
+## Shipped (v12 — 2026-12-28 • Removed Swollen Foot Tracking)
+- [x] **Swelling Tracking Removed:** Removed the *Morning Swelling* dropdown from the **Track** check-in form, removed the swelling series/legend from the 14-day trend chart, and cleaned up swelling copy in the prompt banner, History cards, safeguards, and exercise details. Pain (0–10) tracking remains active.
 
-## Shipped (v9 — 2026-12-27 • Per-Exercise Swap & Add — Option B)
-- [x] **Individual Exercise Swap (`⇄ Swap`)** & **Add Any Extra Exercise (`+ Add`)** across all 4 phases.
+## Shipped (v11 — 2026-12-28 • Organized Swap & Add Exercise List)
+- [x] **Category-Organized, De-Duplicated Exercise Dropdowns:** Both **`⇄ Swap`** and **`+ Add`** group unique exercises alphabetically under 5 categories.
+
+## Shipped (v10 — 2026-12-27 • Boot Off / Clearance Controls Removed)
+- [x] **Removed Boot & Clearance UI/Criteria** and cleaned obsolete `localStorage` keys.
+
+## Shipped (v9 — 2026-12-27 • Per-Exercise Swap & Add)
+- [x] **Individual Exercise Swap (`⇄ Swap`)** & **Add Any Extra Exercise (`+ Add`)**.
 
 ## Shipped (v8 — 2026-12-27 • Expandable Exercise Details)
 - [x] **Expandable Exercise Details (`ⓘ Details`)** across Phases 1–4.
@@ -24,7 +29,7 @@ Ideas and potential enhancements for `index.html` (`tntechno/Flat-Foot-Recovery`
 - [x] **Horizontal Progress Bar** & **Live Inline Button Countdown**.
 
 ## Shipped (v4 — 2026-12-17 • P2 Chart + All P3 Complete)
-- [x] **Pain & Swelling Trend Chart (P2)**, **Weekly Adherence Summary (P3)**, **Auto-Advance Check-In Prompt (P3)**.
+- [x] **Pain Trend Chart (P2)**, **Weekly Adherence Summary (P3)**, **Auto-Advance Check-In Prompt (P3)**.
 
 ## Shipped (v3 — 2026-12-17 • All P1 Complete)
 - [x] **Dynamic Phase-Aware Exercises**, **Per-Day Weight/Note Snapshots**, **Clearance Preset Sync**.

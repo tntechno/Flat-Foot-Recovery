@@ -149,7 +149,7 @@
         <p style="font-size:0.86rem; margin-top:6px;" id="today-summary"></p>
         <div id="mode-notice"></div>
         <div id="swap-banner-area"></div>
-        <div class="safeguard" id="dynamic-safeguard">Start all unilateral exercises with your <strong>left leg first</strong>, match reps/weight on the right, and keep discomfort ≤ 2/10 with minimal next-morning swelling.</div>
+        <div class="safeguard" id="dynamic-safeguard">Start all unilateral exercises with your <strong>left leg first</strong>, match reps/weight on the right, and keep discomfort ≤ 2/10.</div>
       </div>
 
       <!-- Visual Hold & Rest Timer Card -->
@@ -255,36 +255,22 @@
     <!-- TRACKER VIEW -->
     <div id="view-tracker" class="view">
       <div class="card">
-        <h2>Daily Swelling & Pain Check-In</h2>
-        <div class="row-grid">
-          <div>
-            <label class="field-label">Pain (0–10)</label>
-            <input type="number" id="log-pain" min="0" max="10" value="1" />
-          </div>
-          <div>
-            <label class="field-label">Morning Swelling</label>
-            <select id="log-swelling">
-              <option value="None">None</option>
-              <option value="Mild">Mild</option>
-              <option value="Moderate">Moderate</option>
-              <option value="High">High (Scale back)</option>
-            </select>
-          </div>
-        </div>
+        <h2>Daily Pain Check-In</h2>
+        <label class="field-label">Pain (0–10)</label>
+        <input type="number" id="log-pain" min="0" max="10" value="1" />
         <label class="field-label">Notes (Peloton output, weights, foot feel)</label>
         <input type="text" id="log-note" placeholder="e.g., 30 min Air Bike, felt strong" />
         <button class="btn" onclick="saveCheckIn()">Save Daily Check-In</button>
       </div>
 
       <div class="card">
-        <h2>Pain & Swelling Trend <span class="badge badge-muted">Last 14 Check-Ins</span></h2>
-        <p class="small">Target: keep left-foot pain <strong>0–2/10</strong> and morning swelling minimal (None/Mild).</p>
+        <h2>Pain Trend <span class="badge badge-muted">Last 14 Check-Ins</span></h2>
+        <p class="small">Target: keep left-foot pain <strong>0–2/10</strong>.</p>
         <div class="chart-box" id="trend-chart-container">
           <p class="small" style="margin-top:8px;">Log at least 1 check-in to see your trend chart.</p>
         </div>
         <div class="chart-legend">
           <span><span class="legend-dot" style="background:#007A87;"></span>Pain (0–10)</span>
-          <span><span class="legend-dot" style="background:#F59E0B;"></span>Swelling (0=None, 1=Mild, 2=Mod, 3=High)</span>
         </div>
       </div>
 
@@ -319,9 +305,7 @@
   <script>
     const START_DATE_STR = "2026-12-17";
     const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-    const SWELLING_MAP = { "None": 0, "Mild": 1, "Moderate": 2, "High": 3 };
 
-    // Detailed exercise form, safeguards, and purpose lookup
     const EXERCISE_DETAILS = {
       leg_press: {
         form: "Place feet shoulder-width apart high-to-middle on the sled. Lower smoothly for 3 seconds until knees reach ~90°, then drive through your heels and midfoot without locking out.",
@@ -355,7 +339,7 @@
       },
       cardio_z2: {
         form: "Maintain a conversational Zone 2 effort with smooth, even pedal strokes and a comfortable cadence (70–90 rpm seated).",
-        safeguard: "Monitor next-morning swelling and keep discomfort ≤ 2/10 during seated rides.",
+        safeguard: "Keep discomfort ≤ 2/10 during seated rides.",
         purpose: "Builds aerobic base and promotes blood flow to aid healing with minimal impact."
       },
       pallof: {
@@ -405,7 +389,7 @@
       },
       tempo_ride: {
         form: "Warm up 5 minutes easy, then settle into a steady, moderately brisk Zone 2–3 effort. Stay seated.",
-        safeguard: "Monitor next-morning swelling to gauge tolerance.",
+        safeguard: "Keep discomfort ≤ 2/10 and maintain smooth pedaling.",
         purpose: "Gradually builds cardiovascular fitness and lower-body muscular endurance."
       },
       core_rot: {
@@ -415,7 +399,7 @@
       },
       circuit_ride: {
         form: "Steady, comfortable ride at Zone 2 pace. Focus on smooth, even left-right pedaling.",
-        safeguard: "If morning swelling increases the next day, scale back duration by 20–30% on the following ride.",
+        safeguard: "Keep effort conversational and monitor foot comfort during longer rides.",
         purpose: "Low-impact endurance session."
       },
       upper_circuit: {
@@ -520,7 +504,7 @@
       },
       p3_ebike_sat: {
         form: "45–60 minute smooth trail ride or indoor Peloton equivalent.",
-        safeguard: "Check next-morning swelling and arch feel before increasing trail difficulty.",
+        safeguard: "Check arch feel and discomfort before increasing trail difficulty.",
         purpose: "Builds outdoor riding endurance and confidence."
       },
       p4_deadlift: {
@@ -540,7 +524,7 @@
       },
       p4_cardio: {
         form: "Progressive Zone 3–4 intervals or steady tempo efforts to simulate match/trail heart rates.",
-        safeguard: "Monitor next-morning swelling.",
+        safeguard: "Keep discomfort ≤ 2/10.",
         purpose: "Sport-specific conditioning."
       },
       p4_split_step: {
@@ -555,7 +539,7 @@
       },
       p4_sat_ride: {
         form: "Smooth singletrack ride or light controlled court prep (no hard sprints).",
-        safeguard: "Next-morning swelling should remain minimal.",
+        safeguard: "Keep discomfort ≤ 2/10.",
         purpose: "Prepares for light tennis hitting milestone in April."
       }
     };
@@ -591,7 +575,7 @@
           { id: "core_rot", name: "Seated Core / Band Rotations", meta: "3 × 10/side • 45s rest", timer: 45 }
         ]},
         6: { title: "Home/Outdoors – Conditioning Circuit", items: [
-          { id: "circuit_ride", name: "Steady Ride (Air Bike / Peloton)", meta: "30–50 min • Monitor next-morning swelling", timer: 1800 },
+          { id: "circuit_ride", name: "Steady Ride (Air Bike / Peloton)", meta: "30–50 min • Zone 2 endurance", timer: 1800 },
           { id: "upper_circuit", name: "Light Full-Body Upper & Core", meta: "2–3 rounds • 60s rest • Controlled tempo", timer: 60 }
         ]},
         0: { title: "Sunday – Rest & Left-Foot Mobility", items: [
@@ -628,7 +612,7 @@
           { id: "core_rot", name: "Band Rotational Core", meta: "3 × 12/side • 45s rest • Tennis power", timer: 45 }
         ]},
         6: { title: "Home/Outdoors – Endurance Circuit", items: [
-          { id: "circuit_ride", name: "Steady Ride (Peloton / Air Bike)", meta: "40–50 min • Monitor next-morning swelling", timer: 2400 },
+          { id: "circuit_ride", name: "Steady Ride (Peloton / Air Bike)", meta: "40–50 min • Zone 2 endurance", timer: 2400 },
           { id: "upper_circuit", name: "Upper & Core Circuit", meta: "3 rounds • 60s rest • Controlled tempo", timer: 60 }
         ]},
         0: { title: "Sunday – Rest & Arch Recovery", items: [
@@ -663,7 +647,7 @@
           { id: "sun_stretch", name: "Post-Ride Calf & Arch Stretch", meta: "10 min • 30s holds", timer: 30 }
         ]},
         6: { title: "Outdoors – Smooth Trail Ride or Circuit", items: [
-          { id: "p3_ebike_sat", name: "Orbea E-Bike / Peloton Ride", meta: "45–60 min • Zero arch ache next morning", timer: 2700 },
+          { id: "p3_ebike_sat", name: "Orbea E-Bike / Peloton Ride", meta: "45–60 min • Smooth trail endurance", timer: 2700 },
           { id: "upper_circuit", name: "Upper & Core Maintenance", meta: "2–3 rounds • 60s rest", timer: 60 }
         ]},
         0: { title: "Sunday – Rest & Left-Foot Mobility", items: [
@@ -695,7 +679,7 @@
           { id: "p4_ebike", name: "Orbea E-Bike Trail Ride", meta: "45–75 min • Gentle singletrack, flat pedals", timer: 2700 }
         ]},
         6: { title: "Outdoors – Trail Ride or Sport Readiness", items: [
-          { id: "p4_sat_ride", name: "Orbea E-Bike / Light Tennis Prep", meta: "45–60 min • Monitor next-morning swelling", timer: 2700 },
+          { id: "p4_sat_ride", name: "Orbea E-Bike / Light Tennis Prep", meta: "45–60 min • Gentle progression", timer: 2700 },
           { id: "upper_circuit", name: "Light Upper & Core", meta: "2–3 rounds • 60s rest", timer: 60 }
         ]},
         0: { title: "Sunday – Rest & Recovery", items: [
@@ -705,37 +689,99 @@
       }
     };
 
-    // Build flat exercise library grouped by Phase (Option B)
+    // Build flat exercise library lookup (ALL_EXERCISES)
     const ALL_EXERCISES = {};
-    const PHASE_EXERCISE_GROUPS = { 1: [], 2: [], 3: [], 4: [] };
     [1, 2, 3, 4].forEach(pNum => {
-      const seenInPhase = new Set();
       [1, 2, 3, 4, 5, 6, 0].forEach(dIdx => {
         PHASE_PLANS[pNum][dIdx].items.forEach(item => {
           if (!ALL_EXERCISES[item.id]) {
             ALL_EXERCISES[item.id] = { ...item, phase: pNum };
           }
-          if (!seenInPhase.has(item.id)) {
-            seenInPhase.add(item.id);
-            PHASE_EXERCISE_GROUPS[pNum].push(item);
-          }
         });
       });
     });
 
+    // Clean, de-duplicated, category-organized exercise catalog for Swap & Add dropdowns
+    const ORGANIZED_EXERCISE_GROUPS = [
+      {
+        label: "Lower Body — Strength & Machines",
+        items: [
+          { id: "p3_split_sq", label: "Bulgarian Split Squat / Static Lunge (P3)" },
+          { id: "p2_rdl", label: "DB Romanian Deadlift (P2)" },
+          { id: "p3_ecc_press", label: "Eccentric Leg Press, 3–4s down (P3)" },
+          { id: "p2_goblet", label: "Goblet Squat to Box (P2)" },
+          { id: "ham_curl", label: "Hamstring Curl" },
+          { id: "hip_abd", label: "Hip Abduction / Adduction" },
+          { id: "p3_lat_lunge", label: "Lateral Lunge (P3)" },
+          { id: "leg_press", label: "Leg Press Machine" },
+          { id: "p4_cable_lunge", label: "Multi-Directional Cable Lunges (P4)" },
+          { id: "leg_ext", label: "Seated Leg Extension" },
+          { id: "unilateral_press", label: "Single-Leg Press (Start Left)" },
+          { id: "p4_deadlift", label: "Trap Bar / DB Deadlift or Squat (P4)" },
+          { id: "p3_wall_sit", label: "Wall Sit / Isometric Hold (P3)" }
+        ]
+      },
+      {
+        label: "Foot, Arch, Calf & Balance",
+        items: [
+          { id: "ankle_rom", label: "Ankle ROM Circles & Pumps" },
+          { id: "sun_stretch", label: "Calf & Hip Stretching" },
+          { id: "short_foot", label: "Left Short-Foot Arch Holds" },
+          { id: "balance", label: "Left-Foot Arch / Balance Prep" },
+          { id: "seated_calf", label: "Seated Calf Raise" },
+          { id: "p2_sl_balance", label: "Single-Leg Balance (P2+)" },
+          { id: "p2_heel_raise", label: "Standing Double-Leg Heel Raise (P2)" },
+          { id: "p3_sl_heel", label: "Standing Single-Leg Heel Raise (P3)" }
+        ]
+      },
+      {
+        label: "Cardio — Indoor & Outdoor Cycling",
+        items: [
+          { id: "cardio_z2", label: "Air Bike or Seated Peloton (Zone 2)" },
+          { id: "p2_air_surges", label: "Air Bike Steady + Surges (P2)" },
+          { id: "p3_ebike", label: "Orbea E-Bike — Smooth Doubletrack (P3)" },
+          { id: "p4_ebike", label: "Orbea E-Bike — Gentle Singletrack (P4)" },
+          { id: "p2_peloton_int", label: "Peloton Seated Intervals (P2)" },
+          { id: "p3_peloton_climb", label: "Peloton Seated Power Climbs (P3)" },
+          { id: "tempo_ride", label: "Peloton / Air Bike Tempo (Zone 2–3)" },
+          { id: "p4_cardio", label: "Progressive Zone 3–4 Conditioning (P4)" },
+          { id: "circuit_ride", label: "Steady Endurance Ride" }
+        ]
+      },
+      {
+        label: "Upper Body & Core",
+        items: [
+          { id: "pallof", label: "Band Pallof Press" },
+          { id: "core_rot", label: "Core / Band Rotations" },
+          { id: "chest_press", label: "DB Chest Press" },
+          { id: "dead_bug", label: "Dead Bugs" },
+          { id: "db_row", label: "Supported Dumbbell Rows" },
+          { id: "upper_circuit", label: "Upper & Core Circuit" }
+        ]
+      },
+      {
+        label: "Agility & Sport Readiness",
+        items: [
+          { id: "p3_lat_band", label: "Lateral Band Walk (P3)" },
+          { id: "p4_shuffle", label: "Lateral Shuffle & Smooth Decel (P4)" },
+          { id: "p4_split_step", label: "Mini-Squat Split-Step Drill (P4)" }
+        ]
+      }
+    ];
+
     function buildExerciseOptionsHtml(selectedId) {
-      const phaseLabels = {
-        1: "Phase 1 — Foundation (Wks 11–14)",
-        2: "Phase 2 — Load & Arch Strength (Wks 15–18)",
-        3: "Phase 3 — Off-Road Bike & Power (Wks 19–22)",
-        4: "Phase 4 — Tennis & Ski Readiness (Wks 23–26)"
-      };
-      return [1, 2, 3, 4].map(pNum => {
-        const opts = PHASE_EXERCISE_GROUPS[pNum].map(item =>
-          `<option value="${item.id}" ${item.id === selectedId ? "selected" : ""}>${item.name}</option>`
+      let html = ORGANIZED_EXERCISE_GROUPS.map(group => {
+        const opts = group.items.map(entry =>
+          `<option value="${entry.id}" ${entry.id === selectedId ? "selected" : ""}>${entry.label}</option>`
         ).join("");
-        return `<optgroup label="${phaseLabels[pNum]}">${opts}</optgroup>`;
+        return `<optgroup label="${group.label}">${opts}</optgroup>`;
       }).join("");
+
+      const inGroups = ORGANIZED_EXERCISE_GROUPS.some(g => g.items.some(e => e.id === selectedId));
+      if (selectedId && ALL_EXERCISES[selectedId] && !inGroups) {
+        html = `<optgroup label="Current Exercise"><option value="${selectedId}" selected>${ALL_EXERCISES[selectedId].name}</option></optgroup>` + html;
+      }
+      return html;
     }
 
     function formatPresetLabel(sec) {
@@ -783,7 +829,6 @@
       return PHASE_PLANS[phaseNum][dayIdx];
     }
 
-    // Per-exercise swap & extra storage helpers
     function getExerciseSwapsMap() {
       try { return JSON.parse(localStorage.getItem("ffr_ex_swaps") || "{}"); }
       catch (e) { return {}; }
@@ -1090,8 +1135,8 @@
         el.innerHTML = `
           <div class="prompt-banner">
             <div>
-              <strong>Morning Swelling Check-In Due</strong>
-              <span>Yesterday was <em>${yTitle}</em> — log left-foot pain & swelling.</span>
+              <strong>Morning Pain Check-In Due</strong>
+              <span>Yesterday was <em>${yTitle}</em> — log left-foot pain (0–10).</span>
             </div>
             <button class="btn btn-accent btn-sm" onclick="switchTab('tracker', document.getElementById('tab-tracker'))">Log Now</button>
           </div>`;
@@ -1144,16 +1189,11 @@
 
       const xPos = i => count === 1 ? padL + plotW / 2 : padL + (i / (count - 1)) * plotW;
       const yPain = v => padT + plotH - (Math.min(10, Math.max(0, Number(v) || 0)) / 10) * plotH;
-      const ySwel = s => {
-        const val = SWELLING_MAP[s] ?? 0;
-        return padT + plotH - (val / 3) * plotH;
-      };
 
       const painPoints = logs.map((l, i) => `${xPos(i).toFixed(1)},${yPain(l.pain).toFixed(1)}`).join(" ");
-      const swelPoints = logs.map((l, i) => `${xPos(i).toFixed(1)},${ySwel(l.swelling).toFixed(1)}`).join(" ");
       const targetY = yPain(2).toFixed(1);
 
-      let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="150" role="img" aria-label="Pain and swelling trend chart">`;
+      let svg = `<svg viewBox="0 0 ${w} ${h}" width="100%" height="150" role="img" aria-label="Pain trend chart">`;
       svg += `<rect x="${padL}" y="${targetY}" width="${plotW}" height="${(padT + plotH - targetY).toFixed(1)}" fill="#DCFCE7" opacity="0.45" />`;
       svg += `<line x1="${padL}" y1="${targetY}" x2="${w - padR}" y2="${targetY}" stroke="#16A34A" stroke-dasharray="4 3" stroke-width="1" />`;
       svg += `<text x="2" y="${Number(targetY) + 3}" font-size="9" fill="#166534">2</text>`;
@@ -1162,13 +1202,11 @@
       svg += `<line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="#CBD5E1" stroke-width="1" />`;
 
       if (count > 1) {
-        svg += `<polyline fill="none" stroke="#F59E0B" stroke-width="2" stroke-dasharray="5 3" points="${swelPoints}" />`;
         svg += `<polyline fill="none" stroke="#007A87" stroke-width="2.5" points="${painPoints}" />`;
       }
 
       logs.forEach((l, i) => {
         const cx = xPos(i).toFixed(1);
-        svg += `<circle cx="${cx}" cy="${ySwel(l.swelling).toFixed(1)}" r="3.5" fill="#F59E0B" />`;
         svg += `<circle cx="${cx}" cy="${yPain(l.pain).toFixed(1)}" r="4" fill="#007A87" />`;
         const shortDate = (l.date || "").split("/").slice(0, 2).join("/");
         if (count <= 7 || i === 0 || i === count - 1 || i % 2 === 0) {
@@ -1308,7 +1346,7 @@
       container.innerHTML = "";
       let doneCount = 0;
 
-      items.forEach((item, renderIdx) => {
+      items.forEach((item) => {
         const panelKey = item.isExtra ? `extra_${item.extraIdx}` : `slot_${item.slotIdx}`;
         const checked = localStorage.getItem(keyPrefix + item.id) === "1";
         if (checked) doneCount++;
@@ -1463,16 +1501,15 @@
               <span class="badge ${doneCount === items.length ? 'badge-ok' : 'badge-muted'}">${doneCount}/${items.length} done</span>
             </div>
             <div class="history-card-title">${plan.title}</div>
-            ${matchingLog ? `<div class="history-card-meta">Pain: <strong>${matchingLog.pain}/10</strong> • Swelling: <strong>${matchingLog.swelling}</strong>${matchingLog.note ? " — " + matchingLog.note : ""}</div>` : ""}
+            ${matchingLog ? `<div class="history-card-meta">Pain: <strong>${matchingLog.pain}/10</strong>${matchingLog.note ? " — " + matchingLog.note : ""}</div>` : ""}
           </div>`;
       }).join("");
     }
 
     function saveCheckIn() {
       const pain = document.getElementById("log-pain").value;
-      const swelling = document.getElementById("log-swelling").value;
       const note = document.getElementById("log-note").value.trim();
-      const entry = { date: new Date().toLocaleDateString(), pain, swelling, note };
+      const entry = { date: new Date().toLocaleDateString(), pain, note };
       const logs = JSON.parse(localStorage.getItem("ffr_logs") || "[]");
       logs.unshift(entry);
       localStorage.setItem("ffr_logs", JSON.stringify(logs.slice(0, 60)));
@@ -1487,7 +1524,7 @@
       const logs = JSON.parse(localStorage.getItem("ffr_logs") || "[]");
       const el = document.getElementById("log-history");
       if (!logs.length) { el.innerHTML = '<p class="small">No check-ins logged yet.</p>'; return; }
-      el.innerHTML = logs.map(l => `<div class="log-entry"><strong>${l.date}</strong> • Pain: ${l.pain}/10 • Swelling: ${l.swelling}${l.note ? "<br>" + l.note : ""}</div>`).join("");
+      el.innerHTML = logs.map(l => `<div class="log-entry"><strong>${l.date}</strong> • Pain: ${l.pain}/10${l.note ? "<br>" + l.note : ""}</div>`).join("");
     }
 
     function switchTab(name, btn) {
@@ -1499,7 +1536,6 @@
       if (name === "tracker") renderTrendChart();
     }
 
-    // Clear obsolete boot/clearance keys if present (workout logs, checkmarks, and notes stay untouched)
     localStorage.removeItem("ffr_clearance_status");
     localStorage.removeItem("ffr_clearance_note");
 

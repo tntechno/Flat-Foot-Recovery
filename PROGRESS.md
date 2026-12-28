@@ -20,12 +20,14 @@
 - **2026-12-17 — App Upgrade (v7 / Suggested Exercise Times + Audio Chime):** Added suggested times across Phases 1–4, synced timer presets, and offline Web Audio API end-of-time chime.
 - **2026-12-27 — App Upgrade (v8 / Expandable Exercise Details):** Added expandable **`ⓘ Details`** button on every exercise across Phases 1–4.
 - **2026-12-27 — App Upgrade (v9 / Per-Exercise Swap & Add Any Exercise — Option B):** Added **`⇄ Swap`** button on every exercise across all 4 phases and **`+ Add`** picker.
-- **2026-12-27 — App Upgrade (v10 / Boot Off — Clearance Controls Removed):** Archived v9 files to `backup/` first, then removed the top Dec 21 clearance banner, the clearance selection dropdown card in **Track**, and pre-clearance boot/loosened-cleat criteria across exercise details and Targets.
+- **2026-12-27 — App Upgrade (v10 / Boot Off — Clearance Controls Removed):** Removed the top Dec 21 clearance banner, the clearance selection dropdown card in **Track**, and pre-clearance boot/loosened-cleat criteria.
+- **2026-12-28 — App Upgrade (v11 / Organized Swap & Add Exercise List):** Reorganized **`⇄ Swap`** and **`+ Add`** dropdowns into 5 clean, de-duplicated, alphabetically sorted categories.
+- **2026-12-28 — App Upgrade (v12 / Removed Swollen Foot Tracking):** Archived v11 files to `backup/` first, then removed all swelling tracking inputs, chart line/legend, prompt text, and copy references. **Daily Pain Check-In** and **Pain Trend** chart remain active.
 
 ---
 
 ## Upcoming Milestones
-- [ ] **2027-01-13 (End of Phase 1):** Confirm 0–2/10 pain and minimal next-morning swelling.
+- [ ] **2027-01-13 (End of Phase 1):** Confirm 0–2/10 pain during exercise.
 - [ ] **2027-02-11 (Phase 3 Start, Wk 19):** Orbea E-Bike smooth off-road rides.
 - [ ] **2027-04-07 – 2027-04-21 (~6 mo):** Light tennis hitting (no hard sprints).
 - [ ] **2027-06-15 – 2027-07-15 (Months 8–9):** Competitive tennis match play.
