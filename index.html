@@ -23,14 +23,6 @@
     header h1 { font-size: 1.12rem; font-weight: 700; margin-bottom: 2px; }
     header p { font-size: 0.78rem; color: #CBD5E1; }
     .container { max-width: 600px; margin: 0 auto; padding: 12px; }
-    .banner { background: #E6F4F5; border-left: 4px solid var(--accent); padding: 12px; border-radius: 8px; margin-bottom: 12px; font-size: 0.84rem; transition: background 0.2s, border-color 0.2s; }
-    .banner strong { color: var(--primary); display: block; margin-bottom: 4px; }
-    .banner.cleared { background: #DCFCE7; border-left-color: #16A34A; }
-    .banner.cleared strong { color: #166534; }
-    .banner.hold { background: #FEE2E2; border-left-color: #DC2626; }
-    .banner.hold strong { color: #991B1B; }
-    .banner.shoe { background: #FEF3C7; border-left-color: #D97706; }
-    .banner.shoe strong { color: #92400E; }
     .prompt-banner { background: #FEF9C3; border: 1px solid #FDE047; border-left: 4px solid #CA8A04; padding: 10px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 0.82rem; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .prompt-banner strong { color: #854D0E; display: block; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
@@ -51,13 +43,30 @@
     .exercise-item input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
     .exercise-item input[type="checkbox"]:disabled { cursor: not-allowed; opacity: 0.7; }
     .ex-body { flex: 1; }
-    .ex-title { font-weight: 600; font-size: 0.92rem; }
+    .ex-title { font-weight: 600; font-size: 0.92rem; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .ex-meta { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
     .ex-note { width: 100%; margin-top: 6px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.8rem; background: #F8FAFC; }
     .ex-note:disabled { background: #F1F5F9; color: var(--muted); }
     .timer-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
     .timer-btn { background: #E6F4F5; color: var(--primary); border: 1px solid #B6DCE0; border-radius: 6px; padding: 5px 12px; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: background 0.15s, color 0.15s; }
     .timer-btn.running { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .detail-btn { background: #F1F5F9; color: var(--primary); border: 1px solid #CBD5E1; border-radius: 6px; padding: 5px 10px; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+    .detail-btn.open { background: #1B365D; color: #fff; border-color: #1B365D; }
+    .swap-btn { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; border-radius: 6px; padding: 5px 10px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .swap-btn.open { background: #1D4ED8; color: #fff; border-color: #1D4ED8; }
+    .remove-ex-btn { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; border-radius: 6px; padding: 5px 9px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .ex-swap-panel { display: none; margin-top: 8px; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 8px; padding: 8px 10px; }
+    .ex-swap-panel.open { display: block; }
+    .ex-swap-panel select { font-size: 0.8rem; padding: 6px 8px; margin-bottom: 6px; }
+    .ex-swap-actions { display: flex; gap: 6px; }
+    .ex-detail-panel { display: none; margin-top: 8px; background: #F8FAFC; border: 1px solid #CBD5E1; border-left: 3px solid var(--accent); border-radius: 8px; padding: 10px 12px; font-size: 0.81rem; color: var(--text); }
+    .ex-detail-panel.open { display: block; }
+    .ex-detail-panel .detail-row { margin-bottom: 6px; }
+    .ex-detail-panel .detail-row:last-child { margin-bottom: 0; }
+    .ex-detail-panel strong { color: var(--primary); }
+    .ex-detail-panel .safeguard-pill { display: inline-block; background: #FEF3C7; color: #92400E; font-weight: 600; font-size: 0.75rem; padding: 2px 7px; border-radius: 6px; margin-bottom: 3px; }
+    .mini-tag { font-size: 0.66rem; padding: 2px 6px; border-radius: 999px; font-weight: 600; background: #DBEAFE; color: #1E40AF; }
+    .mini-tag-extra { background: #DCFCE7; color: #166534; }
     .timer-display { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 0.92rem; color: var(--primary); min-width: 56px; text-align: right; }
     .timer-display.done { color: #16A34A; }
     .timer-progress-wrap { width: 100%; height: 10px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-top: 10px; }
@@ -102,9 +111,9 @@
     .upcoming-actions { display: flex; gap: 6px; margin-top: 8px; }
     .swap-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
     .swap-row select { flex: 1; font-size: 0.8rem; padding: 6px 8px; }
+    .section-divider { border: none; border-top: 1px dashed var(--border); margin: 12px 0 8px; }
     .small { font-size: 0.78rem; color: var(--muted); }
-    .safeguard { font-size: 0.82rem; background: #FEF3C7; color: #92400E; padding: 8px 10px; border-radius: 6px; margin-top: 8px; }
-    .safeguard.cleared { background: #ECFDF5; color: #065F46; }
+    .safeguard { font-size: 0.82rem; background: #ECFDF5; color: #065F46; padding: 8px 10px; border-radius: 6px; margin-top: 8px; }
     .ro-notice { font-size: 0.8rem; background: #F1F5F9; color: #475569; border-left: 3px solid #64748B; padding: 8px 10px; border-radius: 6px; margin-top: 8px; }
     .swap-notice { font-size: 0.78rem; background: #E0F2FE; color: #0369A1; padding: 6px 10px; border-radius: 6px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; }
   </style>
@@ -116,12 +125,6 @@
   </header>
 
   <div class="container">
-    <!-- Clearance Preset-Synced Banner -->
-    <div class="banner" id="clearance-banner">
-      <strong>Monday, Dec 21 Clearance Status: <span id="status-text">Pending Appointment</span></strong>
-      <span id="status-note">Until rotational clearance is confirmed, favor the Air Bike (flat pedals) and keep left Peloton cleat tension loosened.</span>
-    </div>
-
     <!-- Auto-Advance Next-Morning Check-In Prompt -->
     <div id="checkin-prompt-area"></div>
 
@@ -146,10 +149,10 @@
         <p style="font-size:0.86rem; margin-top:6px;" id="today-summary"></p>
         <div id="mode-notice"></div>
         <div id="swap-banner-area"></div>
-        <div class="safeguard" id="dynamic-safeguard"></div>
+        <div class="safeguard" id="dynamic-safeguard">Start all unilateral exercises with your <strong>left leg first</strong>, match reps/weight on the right, and keep discomfort ≤ 2/10 with minimal next-morning swelling.</div>
       </div>
 
-      <!-- Visual Hold & Rest Timer Card (Dynamic presets matching today's suggested times + Audio Chime) -->
+      <!-- Visual Hold & Rest Timer Card -->
       <div class="card" id="quick-timer-card">
         <h2>
           <span>Hold & Rest Timer <span class="badge" id="global-timer-badge" style="display:none;"></span></span>
@@ -168,9 +171,16 @@
         </h2>
         <div id="today-exercises"></div>
         <div id="today-actions-area">
-          <div class="swap-row">
+          <hr class="section-divider" />
+          <label class="field-label" style="margin-top:2px;">Add Any Exercise to This Day</label>
+          <div class="swap-row" style="margin-top:4px;">
+            <select id="add-exercise-select"></select>
+            <button class="btn btn-accent btn-sm" onclick="addExtraExercise()">+ Add</button>
+          </div>
+          <label class="field-label" style="margin-top:10px;">Swap Entire Day's Workout</label>
+          <div class="swap-row" style="margin-top:4px;">
             <select id="swap-workout-select"></select>
-            <button class="btn btn-accent btn-sm" onclick="applyDaySwap()">Swap Day</button>
+            <button class="btn btn-sm" style="background:#1B365D; color:#fff;" onclick="applyDaySwap()">Swap Day</button>
           </div>
           <button class="btn btn-secondary" onclick="resetSelectedChecks()">Reset Checkmarks for This Day</button>
         </div>
@@ -184,7 +194,7 @@
       </div>
     </div>
 
-    <!-- HISTORY VIEW (Read-Only Back to Dec 17, 2026 + Weekly Adherence Summary) -->
+    <!-- HISTORY VIEW -->
     <div id="view-history" class="view">
       <div class="card">
         <h2>Weekly Adherence <span class="badge badge-ok" id="adherence-week-range">This Week</span></h2>
@@ -209,7 +219,7 @@
       <div class="card">
         <h2>Phase 1: Foundation & Hypertrophy <span class="badge">Wks 11–14</span></h2>
         <p class="small"><strong>Dec 17, 2026 – Jan 13, 2027</strong></p>
-        <p style="font-size:0.84rem; margin-top:6px;">• Air Bike (flat pedals): 20–30 min Zone 2<br>• Peloton (seated, low left cleat tension): 30–40 min<br>• Leg Press (3×10–12), Leg Ext/Curl (3×12–15), Hip Abd/Add (3×12–15)<br>• Seated Calf Raise + Left Short-Foot holds (2×10)</p>
+        <p style="font-size:0.84rem; margin-top:6px;">• Air Bike (flat pedals): 20–30 min Zone 2<br>• Peloton (seated): 30–40 min<br>• Leg Press (3×10–12), Leg Ext/Curl (3×12–15), Hip Abd/Add (3×12–15)<br>• Seated Calf Raise + Left Short-Foot holds (2×10)</p>
       </div>
       <div class="card">
         <h2>Phase 2: Load & Arch Strength <span class="badge badge-muted">Wks 15–18</span></h2>
@@ -242,7 +252,7 @@
       </div>
     </div>
 
-    <!-- TRACKER VIEW (Includes 14-Day Pain & Swelling Trend Chart) -->
+    <!-- TRACKER VIEW -->
     <div id="view-tracker" class="view">
       <div class="card">
         <h2>Daily Swelling & Pain Check-In</h2>
@@ -279,21 +289,6 @@
       </div>
 
       <div class="card">
-        <h2>Update Monday, Dec 21 Clearance</h2>
-        <p class="small" style="margin-bottom:4px;">Selecting a preset automatically updates your top banner and daily cardio/safeguard cues.</p>
-        <label class="field-label">Surgeon Clearance Status</label>
-        <select id="clearance-select" onchange="previewClearancePresetNote()">
-          <option value="Pending Appointment">Pending Appointment (Dec 21)</option>
-          <option value="Boot Off – Protective Shoe">Boot Off – Supportive Shoe + Orthotic</option>
-          <option value="Full Clearance – Peloton Clip-In OK">Full Clearance – Rotational/Clip-In OK</option>
-          <option value="Hold – Extra Week in Boot">Hold – Extra Week in Boot</option>
-        </select>
-        <label class="field-label">Custom Note / Procedure Details (Optional)</label>
-        <input type="text" id="clearance-note-input" placeholder="Leave blank to use preset guidance for the selected status" />
-        <button class="btn" onclick="saveClearance()">Update Clearance Banner & Safeguards</button>
-      </div>
-
-      <div class="card">
         <h2>Recent Check-Ins</h2>
         <div id="log-history"><p class="small">No check-ins logged yet.</p></div>
       </div>
@@ -303,7 +298,6 @@
     <div id="view-targets" class="view">
       <div class="card">
         <h2>Return-to-Sport Calendar Targets</h2>
-        <div class="timeline-item"><div class="timeline-date">Dec 21, 2026 (Week 11)</div>Boot Removal & Shoe Transition Check</div>
         <div class="timeline-item"><div class="timeline-date">Dec 17, 2026 – Jan 13, 2027</div>Air Bike (flat pedals) & Seated Peloton Base</div>
         <div class="timeline-item"><div class="timeline-date">Feb 11, 2027 (Week 19 / ~4.5 mo)</div>Orbea E-Bike Smooth Off-Road Trails (Eco/Trail assist)</div>
         <div class="timeline-item"><div class="timeline-date">Apr 7 – Apr 21, 2027 (~6 mo)</div>Light Tennis Hitting (controlled rallying, no hard sprints)</div>
@@ -327,30 +321,242 @@
     const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
     const SWELLING_MAP = { "None": 0, "Mild": 1, "Moderate": 2, "High": 3 };
 
-    const CLEARANCE_PRESETS = {
-      "Pending Appointment": {
-        bannerClass: "banner",
-        safeguardClass: "safeguard",
-        defaultNote: "Until rotational clearance is confirmed, favor the Air Bike (flat pedals) and keep left Peloton cleat tension loosened.",
-        safeguardHtml: "Start all unilateral exercises with your <strong>left leg first</strong> and match reps/weight on the right. Keep left Peloton cleat tension loosened until Dec 21 clearance."
+    // Detailed exercise form, safeguards, and purpose lookup
+    const EXERCISE_DETAILS = {
+      leg_press: {
+        form: "Place feet shoulder-width apart high-to-middle on the sled. Lower smoothly for 3 seconds until knees reach ~90°, then drive through your heels and midfoot without locking out.",
+        safeguard: "Keep your left foot flat against the plate—avoid pushing strictly through the forefoot/toes if the arch feels tender.",
+        purpose: "Builds quad and glute strength safely with controlled ankle load."
       },
-      "Boot Off – Protective Shoe": {
-        bannerClass: "banner shoe",
-        safeguardClass: "safeguard",
-        defaultNote: "Boot removed! Use supportive shoe + orthotic. Favor flat pedals (Air Bike) or very low left cleat tension while transitioning.",
-        safeguardHtml: "Start all unilateral exercises with your <strong>left leg first</strong>. Wear your supportive shoe + orthotic and avoid sudden twisting/pivoting on the left foot."
+      leg_ext: {
+        form: "Align your knees with the machine pivot. Extend smoothly to full knee straightening, pause 1 second at the top, and lower in 2–3 seconds.",
+        safeguard: "Zero load through the left foot or arch—ideal for maintaining quad size during early recovery.",
+        purpose: "Isolates the quadriceps to support knee stability for skiing and tennis."
       },
-      "Full Clearance – Peloton Clip-In OK": {
-        bannerClass: "banner cleared",
-        safeguardClass: "safeguard cleared",
-        defaultNote: "Rotational clearance confirmed! Peloton clip-in shoes are cleared as tolerated—keep cycling seated in Phase 1 and monitor next-morning swelling.",
-        safeguardHtml: "<strong>Cleared for Peloton clip-ins.</strong> Start all unilateral exercises with your <strong>left leg first</strong> and keep pain ≤ 2/10 with minimal next-morning swelling."
+      ham_curl: {
+        form: "Keep hips pressed firmly into the pad. Curl smoothly through full range, pause briefly at peak contraction, and return slowly.",
+        safeguard: "Avoid pointing your toes aggressively; keep the left ankle relaxed and neutral.",
+        purpose: "Balances quad/hamstring strength and protects the knee."
       },
-      "Hold – Extra Week in Boot": {
-        bannerClass: "banner hold",
-        safeguardClass: "safeguard",
-        defaultNote: "Boot extended by surgeon. Strictly avoid clip-in unclipping torque—use Air Bike (flat pedals) or upper/core/seated machine work only.",
-        safeguardHtml: "<strong>Boot protocol active:</strong> Strictly no rotational torque on the left foot. Favor seated machines and flat-pedal Air Bike as cleared."
+      hip_abd: {
+        form: "Sit tall with your back against the pad. Press knees outward (abduction) or squeeze inward (adduction) with steady control—no jerking or bouncing.",
+        safeguard: "Completely unloads the left foot while targeting the hip stabilizers that take pressure off the arch.",
+        purpose: "Prepares lateral hip strength for tennis side-to-side movement."
+      },
+      seated_calf: {
+        form: "Rest the pad evenly across your lower thighs. Lower heels smoothly into a comfortable stretch, pause 1 second, then press up through the ball of the foot.",
+        safeguard: "Keep discomfort ≤ 2/10. Stop short of sharp pain under the left arch or inside ankle.",
+        purpose: "Strengthens the soleus muscle, which directly supports the foot and ankle during walking and skiing."
+      },
+      short_foot: {
+        form: "Seated with bare feet flat on the floor, gently draw the ball of your left foot toward your heel to lift/dome the arch. Keep your toes long and relaxed—do NOT curl or grip them.",
+        safeguard: "Hold for 5 seconds at light-to-moderate effort (avoid cramping), then fully relax between reps.",
+        purpose: "Wakes up the intrinsic foot muscles that actively hold up your reconstructed arch."
+      },
+      cardio_z2: {
+        form: "Maintain a conversational Zone 2 effort with smooth, even pedal strokes and a comfortable cadence (70–90 rpm seated).",
+        safeguard: "Monitor next-morning swelling and keep discomfort ≤ 2/10 during seated rides.",
+        purpose: "Builds aerobic base and promotes blood flow to aid healing with minimal impact."
+      },
+      pallof: {
+        form: "Stand or sit sideways to the band anchor. Press the handle straight out from your chest, hold 1–2 seconds without letting your torso twist, and return slowly.",
+        safeguard: "If standing, keep weight evenly balanced with your left arch softly engaged. Can be done seated/kneeling if the foot fatigues.",
+        purpose: "Develops anti-rotation core stability for powerful, controlled tennis strokes."
+      },
+      dead_bug: {
+        form: "Lie on your back with knees bent 90° and arms straight up. Slowly exhale as you extend opposite arm and leg toward the floor, keeping your lower back gently pressed down.",
+        safeguard: "Zero foot load—focus on steady breathing and zero arching in the low back.",
+        purpose: "Strengthens deep core control to transfer power cleanly during skiing and tennis."
+      },
+      db_row: {
+        form: "Brace your chest or one hand on a bench for support. Pull the dumbbell toward your hip, squeezing your shoulder blade back, then lower smoothly.",
+        safeguard: "Using a bench or seated support keeps unnecessary standing fatigue off your left foot.",
+        purpose: "Builds upper-back strength and posture to protect your tennis shoulder."
+      },
+      chest_press: {
+        form: "Set feet flat and stable. Lower dumbbells to chest level with elbows at ~45°, then press smoothly back up without shrugging shoulders.",
+        safeguard: "No heavy leg drive needed—keep the left foot resting comfortably flat.",
+        purpose: "Maintains upper-body pressing strength for tennis serves and groundstrokes."
+      },
+      ankle_rom: {
+        form: "Seated with the left leg supported, perform slow pain-free circles (clockwise and counter-clockwise) and gentle heel-to-toe pumps.",
+        safeguard: "Stay strictly inside a smooth, pain-free range—never force stiffness through sharp pain.",
+        purpose: "Restores ankle mobility needed for normal walking mechanics, cycling, and ski boot flex."
+      },
+      unilateral_press: {
+        form: "Set the sled slightly lighter than half your double-leg weight. Drive smoothly through the heel and midfoot of one leg, controlling the lowering phase for 3 seconds.",
+        safeguard: "Always start with your LEFT leg first and match the exact reps and weight on the right side.",
+        purpose: "Eliminates left/right strength imbalances after recovery."
+      },
+      hip_abd_b: {
+        form: "Sit tall, press knees outward with a 1-second hold at the wide point, and return slowly.",
+        safeguard: "Zero left-foot load.",
+        purpose: "Builds outer hip/glute medius endurance for tennis lateral stability."
+      },
+      balance: {
+        form: "Stand near a counter or rail (or stay seated if fatigued). Softly engage your left arch (short-foot cue) and hold steady balance for 30 seconds.",
+        safeguard: "Use fingertip support whenever needed so the ankle stays aligned and doesn't collapse inward.",
+        purpose: "Rebuilds proprioception and balance reflexes for uneven trails and tennis."
+      },
+      ham_b: {
+        form: "Slow, controlled curl with a brief pause at the top and a 2–3 second lowering phase.",
+        safeguard: "Keep left foot relaxed in neutral alignment.",
+        purpose: "Reinforces posterior chain symmetry."
+      },
+      tempo_ride: {
+        form: "Warm up 5 minutes easy, then settle into a steady, moderately brisk Zone 2–3 effort. Stay seated.",
+        safeguard: "Monitor next-morning swelling to gauge tolerance.",
+        purpose: "Gradually builds cardiovascular fitness and lower-body muscular endurance."
+      },
+      core_rot: {
+        form: "Seated or half-kneeling, rotate smoothly through your upper back and ribs using a light band—avoid twisting solely from the lower back or left ankle.",
+        safeguard: "Seated position removes rotational torque from the healing left foot.",
+        purpose: "Prepares rotational trunk power for tennis groundstrokes."
+      },
+      circuit_ride: {
+        form: "Steady, comfortable ride at Zone 2 pace. Focus on smooth, even left-right pedaling.",
+        safeguard: "If morning swelling increases the next day, scale back duration by 20–30% on the following ride.",
+        purpose: "Low-impact endurance session."
+      },
+      upper_circuit: {
+        form: "Move smoothly through rows, presses, and light core work with 60 seconds rest between rounds.",
+        safeguard: "Use seated or supported variations if your left foot feels tired.",
+        purpose: "Maintains overall conditioning without stressing the surgical foot."
+      },
+      sun_short_foot: {
+        form: "Seated barefoot, gently dome your left arch for 5 seconds without curling your toes. Relax completely between reps.",
+        safeguard: "Keep effort moderate to prevent arch cramping.",
+        purpose: "Active recovery and neuromuscular activation for the arch."
+      },
+      sun_stretch: {
+        form: "Hold gentle calf (straight-knee and bent-knee) and hip flexor/glute stretches for 30 seconds each. Breathe slowly.",
+        safeguard: "Gentle tension only—stop if you feel pinching in the front of the ankle.",
+        purpose: "Maintains ankle flexibility and reduces post-workout stiffness."
+      },
+      p2_goblet: {
+        form: "Hold a dumbbell or kettlebell at chest height. Sit back smoothly to a box or bench, keeping knees tracking over toes, then drive up through midfoot and heels.",
+        safeguard: "Stop at a depth where your left heel stays flat and your arch stays lifted without pain.",
+        purpose: "Introduces controlled upright bilateral loading for strength and skiing readiness."
+      },
+      p2_sl_press: {
+        form: "Controlled 3-second lowering on each rep, driving through heel/midfoot.",
+        safeguard: "Start with LEFT leg first and match reps/weight on the right.",
+        purpose: "Builds unilateral leg power and tracks symmetry."
+      },
+      p2_rdl: {
+        form: "Hold dumbbells in front of thighs. Hinge hips straight back with a slight knee bend and flat back until you feel a hamstring stretch, then stand tall.",
+        safeguard: "Keep weight evenly spread across the whole left foot (no rolling inward).",
+        purpose: "Strengthens glutes and hamstrings for power and ski posture."
+      },
+      p2_heel_raise: {
+        form: "Stand holding a rail/wall for light balance. Rise slowly onto the balls of both feet, pause 1 second at the top, and lower smoothly for 3 seconds.",
+        safeguard: "Keep weight equal between both legs and avoid letting the left heel flare outward.",
+        purpose: "Progresses calf and posterior tibial tendon load in standing."
+      },
+      p2_peloton_int: {
+        form: "Warm up 5–8 minutes, then complete 3–4 seated intervals of 4 minutes at Zone 3–4 effort with 3 minutes easy spin between.",
+        safeguard: "Stay seated throughout the intervals to protect the left arch from standing torque.",
+        purpose: "Builds high-end aerobic capacity without impact."
+      },
+      p2_sl_press_b: {
+        form: "Same controlled midfoot drive as Monday; focus on matching smoothness left vs. right.",
+        safeguard: "Start LEFT leg first.",
+        purpose: "Tracks unilateral strength parity."
+      },
+      p2_sl_balance: {
+        form: "Stand on your left foot near a wall/rail with a soft knee and lifted arch. Hold steady for 30 seconds, then repeat on the right.",
+        safeguard: "Use a light touch for balance if the foot starts wobbling or fatiguing.",
+        purpose: "Challenges arch stability under body weight."
+      },
+      p2_heel_raise_b: {
+        form: "Controlled double-leg rise with a slow 3-second lowering phase.",
+        safeguard: "Keep discomfort ≤ 2/10.",
+        purpose: "Builds tendon resilience and ankle push-off strength."
+      },
+      p2_air_surges: {
+        form: "Steady Zone 2 pace with brief 20–30 second moderate pickups every 4–5 minutes.",
+        safeguard: "Use flat pedals and supportive shoes.",
+        purpose: "Adds gentle intensity variation with minimal foot stress."
+      },
+      p3_split_sq: {
+        form: "Use a short static lunge or rear-foot elevated split squat. Lower straight down until the back knee approaches the floor, then drive through the front heel/midfoot.",
+        safeguard: "Start with LEFT leg forward first. Keep front knee aligned over the second toe.",
+        purpose: "Develops single-leg strength and hip stability for trail biking and tennis."
+      },
+      p3_wall_sit: {
+        form: "Slide down a wall until knees are ~60–90° (or use eccentric leg press holds). Keep back flat against the wall and breathe steadily for 45 seconds.",
+        safeguard: "Keep feet flat and arches engaged—adjust slightly shallower if front of ankle feels tight.",
+        purpose: "Builds isometric quad endurance directly transferable to alpine skiing."
+      },
+      p3_sl_heel: {
+        form: "Holding a wall or rail for light support, rise slowly on one leg and lower smoothly for 3 seconds.",
+        safeguard: "Keep the left ankle straight (no rolling inward/outward) and match reps left-to-right.",
+        purpose: "High-level tendon and arch strength required before running or jumping."
+      },
+      p3_lat_band: {
+        form: "Loop a mini-band above ankles or knees. In a quarter-squat athletic stance, step sideways with smooth control while keeping tension on the band.",
+        safeguard: "Avoid letting knees cave inward or pushing abruptly off the inside edge of the left foot.",
+        purpose: "Strengthens lateral glutes for tennis court coverage."
+      },
+      p3_peloton_climb: {
+        form: "Seated climbs at higher resistance and moderate cadence (60–75 rpm).",
+        safeguard: "Stay seated; keep pressure even through the pedal stroke.",
+        purpose: "Builds climbing leg strength for off-road e-biking."
+      },
+      p3_lat_lunge: {
+        form: "Take a controlled step out to the side, sit hips back, keep the trailing leg straight, then push smoothly back to center.",
+        safeguard: "Start stepping to the LEFT first with shallow-to-moderate depth.",
+        purpose: "Reintroduces frontal-plane loading needed for tennis and skiing."
+      },
+      p3_ecc_press: {
+        form: "Press up with one leg (or two if needed), then lower slowly with the left leg over a full 3–4 second count.",
+        safeguard: "Keep pain ≤ 2/10; slow eccentric control protects healing tissues.",
+        purpose: "Builds downhill ski braking/absorption strength."
+      },
+      p3_ebike: {
+        form: "Ride smooth doubletrack in Eco/Trail assist mode. Focus on relaxed standing coasting only over gentle bumps.",
+        safeguard: "Use flat pedals and stiff-soled cycling shoes to protect the arch from flexing.",
+        purpose: "Transitions cycling fitness outdoors onto the Orbea E-Bike."
+      },
+      p3_ebike_sat: {
+        form: "45–60 minute smooth trail ride or indoor Peloton equivalent.",
+        safeguard: "Check next-morning swelling and arch feel before increasing trail difficulty.",
+        purpose: "Builds outdoor riding endurance and confidence."
+      },
+      p4_deadlift: {
+        form: "Hinge at the hips with a neutral braced spine, grip trap bar or dumbbells, and drive smoothly up through the whole foot.",
+        safeguard: "Maintain firm tripod foot contact (heel, base of big toe, base of pinky toe).",
+        purpose: "Peak total-body strength base for sport readiness."
+      },
+      p4_cable_lunge: {
+        form: "Holding a light cable handle at chest height, perform controlled lunges forward, 45° diagonal, and laterally.",
+        safeguard: "Keep movements smooth and controlled—no abrupt stomping or hard pivots yet.",
+        purpose: "Prepares multi-directional deceleration and stability for tennis."
+      },
+      p4_sl_heel: {
+        form: "Full-range single-leg heel raises with smooth 3-second lowering.",
+        safeguard: "Aim for smooth, symmetric height and control on left vs. right.",
+        purpose: "Confirms calf/arch readiness for light tennis rallying."
+      },
+      p4_cardio: {
+        form: "Progressive Zone 3–4 intervals or steady tempo efforts to simulate match/trail heart rates.",
+        safeguard: "Monitor next-morning swelling.",
+        purpose: "Sport-specific conditioning."
+      },
+      p4_split_step: {
+        form: "Light, low-impact mini-squat ready-position taps in place with soft knees and quiet landings.",
+        safeguard: "Keep impact minimal—stop immediately if sharp arch pain develops.",
+        purpose: "Re-patterns the tennis ready position safely."
+      },
+      p4_shuffle: {
+        form: "Smooth side-to-side shuffles over 10 yards with a soft, controlled stop on the outside leg.",
+        safeguard: "Start at ~60–70% effort and focus on clean alignment.",
+        purpose: "Bridges strength work into controlled tennis court movement."
+      },
+      p4_sat_ride: {
+        form: "Smooth singletrack ride or light controlled court prep (no hard sprints).",
+        safeguard: "Next-morning swelling should remain minimal.",
+        purpose: "Prepares for light tennis hitting milestone in April."
       }
     };
 
@@ -499,20 +705,50 @@
       }
     };
 
-    // Format seconds cleanly for buttons (e.g., 5s, 30s, 90s, 4m, 20m)
+    // Build flat exercise library grouped by Phase (Option B)
+    const ALL_EXERCISES = {};
+    const PHASE_EXERCISE_GROUPS = { 1: [], 2: [], 3: [], 4: [] };
+    [1, 2, 3, 4].forEach(pNum => {
+      const seenInPhase = new Set();
+      [1, 2, 3, 4, 5, 6, 0].forEach(dIdx => {
+        PHASE_PLANS[pNum][dIdx].items.forEach(item => {
+          if (!ALL_EXERCISES[item.id]) {
+            ALL_EXERCISES[item.id] = { ...item, phase: pNum };
+          }
+          if (!seenInPhase.has(item.id)) {
+            seenInPhase.add(item.id);
+            PHASE_EXERCISE_GROUPS[pNum].push(item);
+          }
+        });
+      });
+    });
+
+    function buildExerciseOptionsHtml(selectedId) {
+      const phaseLabels = {
+        1: "Phase 1 — Foundation (Wks 11–14)",
+        2: "Phase 2 — Load & Arch Strength (Wks 15–18)",
+        3: "Phase 3 — Off-Road Bike & Power (Wks 19–22)",
+        4: "Phase 4 — Tennis & Ski Readiness (Wks 23–26)"
+      };
+      return [1, 2, 3, 4].map(pNum => {
+        const opts = PHASE_EXERCISE_GROUPS[pNum].map(item =>
+          `<option value="${item.id}" ${item.id === selectedId ? "selected" : ""}>${item.name}</option>`
+        ).join("");
+        return `<optgroup label="${phaseLabels[pNum]}">${opts}</optgroup>`;
+      }).join("");
+    }
+
     function formatPresetLabel(sec) {
       if (sec >= 120 && sec % 60 === 0) return `${sec / 60}m`;
       return `${sec}s`;
     }
 
-    // Format seconds for countdown display (MM:SS or HH:MM:SS if >= 1 hour)
     function formatTimer(sec) {
       const m = String(Math.floor(sec / 60)).padStart(2, "0");
       const s = String(sec % 60).padStart(2, "0");
       return `${m}:${s}`;
     }
 
-    // Date helpers
     function toDateStr(d) {
       const y = d.getFullYear();
       const m = String(d.getMonth() + 1).padStart(2, "0");
@@ -547,6 +783,60 @@
       return PHASE_PLANS[phaseNum][dayIdx];
     }
 
+    // Per-exercise swap & extra storage helpers
+    function getExerciseSwapsMap() {
+      try { return JSON.parse(localStorage.getItem("ffr_ex_swaps") || "{}"); }
+      catch (e) { return {}; }
+    }
+    function saveExerciseSwapsMap(map) {
+      localStorage.setItem("ffr_ex_swaps", JSON.stringify(map));
+    }
+    function getExerciseExtrasMap() {
+      try { return JSON.parse(localStorage.getItem("ffr_ex_extras") || "{}"); }
+      catch (e) { return {}; }
+    }
+    function saveExerciseExtrasMap(map) {
+      localStorage.setItem("ffr_ex_extras", JSON.stringify(map));
+    }
+
+    function getEffectiveDayItems(dateStr, planDayOverride) {
+      const plan = getPlanForDate(dateStr, planDayOverride);
+      const daySwaps = getExerciseSwapsMap()[dateStr] || {};
+      const dayExtras = getExerciseExtrasMap()[dateStr] || [];
+
+      const items = plan.items.map((baseItem, idx) => {
+        const overrideId = daySwaps[String(idx)];
+        if (overrideId && ALL_EXERCISES[overrideId] && overrideId !== baseItem.id) {
+          return {
+            ...ALL_EXERCISES[overrideId],
+            slotIdx: idx,
+            originalName: baseItem.name,
+            isSwapped: true,
+            isExtra: false
+          };
+        }
+        return {
+          ...baseItem,
+          slotIdx: idx,
+          isSwapped: false,
+          isExtra: false
+        };
+      });
+
+      dayExtras.forEach((extraId, eIdx) => {
+        if (ALL_EXERCISES[extraId]) {
+          items.push({
+            ...ALL_EXERCISES[extraId],
+            extraIdx: eIdx,
+            isSwapped: false,
+            isExtra: true
+          });
+        }
+      });
+
+      return items;
+    }
+
     let selectedDateStr = getTodayStr();
 
     function getSwapMap() {
@@ -569,7 +859,82 @@
       localStorage.setItem(`ffr_note_${dateStr}_${itemId}`, val);
     }
 
-    // Web Audio API "End of Time" Chime (works offline on Android Chrome / Pixel 10 Pro)
+    function toggleExerciseDetail(panelKey, btn) {
+      const panel = document.getElementById(`detail-panel-${panelKey}`);
+      if (!panel) return;
+      const isOpen = panel.classList.toggle("open");
+      btn.classList.toggle("open", isOpen);
+      btn.textContent = isOpen ? "✕ Hide Details" : "ⓘ Details";
+    }
+
+    function toggleExerciseSwapPanel(panelKey, btn) {
+      const panel = document.getElementById(`swap-panel-${panelKey}`);
+      if (!panel) return;
+      const isOpen = panel.classList.toggle("open");
+      btn.classList.toggle("open", isOpen);
+    }
+
+    function applyExerciseSwap(slotIdx) {
+      const sel = document.getElementById(`swap-select-slot-${slotIdx}`);
+      if (!sel) return;
+      const newId = sel.value;
+      const map = getExerciseSwapsMap();
+      if (!map[selectedDateStr]) map[selectedDateStr] = {};
+      const basePlan = getPlanForDate(selectedDateStr);
+      if (basePlan.items[slotIdx] && basePlan.items[slotIdx].id === newId) {
+        delete map[selectedDateStr][String(slotIdx)];
+      } else {
+        map[selectedDateStr][String(slotIdx)] = newId;
+      }
+      if (Object.keys(map[selectedDateStr]).length === 0) delete map[selectedDateStr];
+      saveExerciseSwapsMap(map);
+      renderSelectedDay();
+      renderNext5Days();
+      renderWeeklyAdherence();
+    }
+
+    function restoreExerciseSlot(slotIdx) {
+      const map = getExerciseSwapsMap();
+      if (map[selectedDateStr]) {
+        delete map[selectedDateStr][String(slotIdx)];
+        if (Object.keys(map[selectedDateStr]).length === 0) delete map[selectedDateStr];
+        saveExerciseSwapsMap(map);
+      }
+      renderSelectedDay();
+      renderNext5Days();
+      renderWeeklyAdherence();
+    }
+
+    function addExtraExercise() {
+      const sel = document.getElementById("add-exercise-select");
+      if (!sel || !sel.value) return;
+      const map = getExerciseExtrasMap();
+      if (!map[selectedDateStr]) map[selectedDateStr] = [];
+      map[selectedDateStr].push(sel.value);
+      saveExerciseExtrasMap(map);
+      renderSelectedDay();
+      renderNext5Days();
+      renderWeeklyAdherence();
+    }
+
+    function removeExtraExercise(extraIdx) {
+      const map = getExerciseExtrasMap();
+      if (!map[selectedDateStr]) return;
+      map[selectedDateStr].splice(extraIdx, 1);
+      if (map[selectedDateStr].length === 0) delete map[selectedDateStr];
+      saveExerciseExtrasMap(map);
+      renderSelectedDay();
+      renderNext5Days();
+      renderWeeklyAdherence();
+    }
+
+    function populateAddExerciseDropdown() {
+      const sel = document.getElementById("add-exercise-select");
+      if (!sel) return;
+      sel.innerHTML = buildExerciseOptionsHtml("");
+    }
+
+    // Web Audio API "End of Time" Chime
     let audioCtx = null;
     function unlockAudio() {
       try {
@@ -585,7 +950,7 @@
         unlockAudio();
         if (!audioCtx) return;
         const now = audioCtx.currentTime;
-        const notes = [880, 880, 1174.66]; // A5, A5, D6 crisp end-of-time chime
+        const notes = [880, 880, 1174.66];
         notes.forEach((freq, idx) => {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
@@ -602,16 +967,14 @@
       } catch (e) {}
     }
 
-    // Render top Hold & Rest Timer preset buttons matching the selected day's suggested times
-    function renderGlobalTimerPresets(plan) {
+    function renderGlobalTimerPresets(items) {
       const container = document.getElementById("global-timer-presets");
       const timeSet = new Set();
-      if (plan && plan.items) {
-        plan.items.forEach(item => {
+      if (items) {
+        items.forEach(item => {
           if (item.timer && item.timer > 0) timeSet.add(item.timer);
         });
       }
-      // Fallback defaults if a day has no times
       if (timeSet.size === 0) [5, 30, 45, 60].forEach(t => timeSet.add(t));
       const sorted = Array.from(timeSet).sort((a, b) => a - b);
 
@@ -621,27 +984,24 @@
       }).join("") + `<button class="timer-btn" onclick="stopGlobalTimer()" style="background:#F1F5F9; border-color:#CBD5E1;">Stop</button>`;
     }
 
-    // Visual Hold & Rest Timer (Option C: Progress Bar + Live Inline Button Countdown + Audio Chime)
     let globalTimerInterval = null;
     let globalTimerRemaining = 0;
     let globalTimerTotal = 0;
-    let activeInlineItemId = null;
-    let activeInlineDefaultSec = 0;
+    let activeInlineKey = null;
 
     function resetInlineTimerButtons() {
-      document.querySelectorAll(".timer-btn[data-item-id]").forEach(btn => {
+      document.querySelectorAll(".timer-btn[data-timer-key]").forEach(btn => {
         btn.classList.remove("running");
         btn.textContent = `⏱ ${formatPresetLabel(Number(btn.dataset.sec))}`;
       });
     }
 
-    function startGlobalTimer(seconds, label, itemId) {
+    function startGlobalTimer(seconds, label, timerKey) {
       unlockAudio();
       stopGlobalTimer();
       globalTimerTotal = seconds;
       globalTimerRemaining = seconds;
-      activeInlineItemId = itemId || null;
-      activeInlineDefaultSec = seconds;
+      activeInlineKey = timerKey || null;
 
       const display = document.getElementById("global-timer-display");
       const badge = document.getElementById("global-timer-badge");
@@ -654,8 +1014,8 @@
       bar.classList.remove("done");
       bar.style.width = "100%";
 
-      if (activeInlineItemId) {
-        const inlineBtn = document.querySelector(`.timer-btn[data-item-id="${activeInlineItemId}"]`);
+      if (activeInlineKey) {
+        const inlineBtn = document.querySelector(`.timer-btn[data-timer-key="${activeInlineKey}"]`);
         if (inlineBtn) {
           inlineBtn.classList.add("running");
           inlineBtn.textContent = `⏱ ${formatTimer(globalTimerRemaining)}`;
@@ -673,8 +1033,8 @@
           display.classList.add("done");
           bar.style.width = "0%";
           bar.classList.add("done");
-          if (activeInlineItemId) {
-            const inlineBtn = document.querySelector(`.timer-btn[data-item-id="${activeInlineItemId}"]`);
+          if (activeInlineKey) {
+            const inlineBtn = document.querySelector(`.timer-btn[data-timer-key="${activeInlineKey}"]`);
             if (inlineBtn) {
               inlineBtn.classList.remove("running");
               inlineBtn.textContent = `✓ Done`;
@@ -686,8 +1046,8 @@
           display.textContent = formatTimer(globalTimerRemaining);
           const pct = Math.max(0, (globalTimerRemaining / globalTimerTotal) * 100);
           bar.style.width = `${pct}%`;
-          if (activeInlineItemId) {
-            const inlineBtn = document.querySelector(`.timer-btn[data-item-id="${activeInlineItemId}"]`);
+          if (activeInlineKey) {
+            const inlineBtn = document.querySelector(`.timer-btn[data-timer-key="${activeInlineKey}"]`);
             if (inlineBtn) {
               inlineBtn.textContent = `⏱ ${formatTimer(globalTimerRemaining)}`;
             }
@@ -701,7 +1061,7 @@
         clearInterval(globalTimerInterval);
         globalTimerInterval = null;
       }
-      activeInlineItemId = null;
+      activeInlineKey = null;
       const display = document.getElementById("global-timer-display");
       const badge = document.getElementById("global-timer-badge");
       const bar = document.getElementById("global-timer-bar");
@@ -713,7 +1073,6 @@
       resetInlineTimerButtons();
     }
 
-    // Auto-Advance Next-Morning Check-In Prompt
     function renderCheckInPrompt() {
       const todayStr = getTodayStr();
       const el = document.getElementById("checkin-prompt-area");
@@ -741,7 +1100,6 @@
       }
     }
 
-    // Weekly Adherence Summary
     function renderWeeklyAdherence() {
       const todayObj = new Date();
       const dayOfWeek = todayObj.getDay();
@@ -753,10 +1111,10 @@
       for (let i = 0; i < 7; i++) {
         const dStr = addDays(monStr, i);
         if (dStr < START_DATE_STR) continue;
-        const plan = getPlanForDate(dStr);
+        const items = getEffectiveDayItems(dStr);
         const keyPrefix = "ffr_" + dStr + "_";
-        totalItems += plan.items.length;
-        doneItems += plan.items.filter(it => localStorage.getItem(keyPrefix + it.id) === "1").length;
+        totalItems += items.length;
+        doneItems += items.filter(it => localStorage.getItem(keyPrefix + it.id) === "1").length;
       }
 
       const pct = totalItems > 0 ? Math.round((doneItems / totalItems) * 100) : 0;
@@ -770,7 +1128,6 @@
       document.getElementById("adherence-bar-fill").style.width = `${pct}%`;
     }
 
-    // 14-Day Pain & Swelling Trend Chart
     function renderTrendChart() {
       const container = document.getElementById("trend-chart-container");
       const rawLogs = JSON.parse(localStorage.getItem("ffr_logs") || "[]");
@@ -917,6 +1274,7 @@
       const defaultDay = dateObj.getDay();
       const isSwapped = getSwapMap().hasOwnProperty(selectedDateStr) && planDay !== defaultDay;
       const plan = getPlanForDate(selectedDateStr, planDay);
+      const items = getEffectiveDayItems(selectedDateStr, planDay);
 
       document.getElementById("selected-heading").textContent = isToday
         ? "Today's Workout"
@@ -929,7 +1287,7 @@
       if (isPast) {
         modeNotice.innerHTML = `<div class="ro-notice"><strong>Read-Only History:</strong> Past dates from ${START_DATE_STR} onward are locked so your training log and note snapshots stay accurate.</div>`;
       } else if (isFuture) {
-        modeNotice.innerHTML = `<div class="ro-notice" style="background:#E6F4F5; border-left-color:#007A87; color:#1B365D;"><strong>Upcoming Preview:</strong> Phase-adjusted workout shown automatically. You can check exercises off early or swap days.</div>`;
+        modeNotice.innerHTML = `<div class="ro-notice" style="background:#E6F4F5; border-left-color:#007A87; color:#1B365D;"><strong>Upcoming Preview:</strong> Phase-adjusted workout shown automatically. You can swap individual exercises, check them off early, or swap whole days.</div>`;
       } else {
         modeNotice.innerHTML = "";
       }
@@ -943,41 +1301,84 @@
         swapBanner.innerHTML = "";
       }
 
-      // Sync global timer preset buttons to today's suggested times
-      if (!isPast) renderGlobalTimerPresets(plan);
+      if (!isPast) renderGlobalTimerPresets(items);
 
       const keyPrefix = "ffr_" + selectedDateStr + "_";
       const container = document.getElementById("today-exercises");
       container.innerHTML = "";
       let doneCount = 0;
 
-      plan.items.forEach(item => {
+      items.forEach((item, renderIdx) => {
+        const panelKey = item.isExtra ? `extra_${item.extraIdx}` : `slot_${item.slotIdx}`;
         const checked = localStorage.getItem(keyPrefix + item.id) === "1";
         if (checked) doneCount++;
         const note = getExerciseNote(selectedDateStr, item.id);
+
+        const tagHtml = item.isSwapped
+          ? `<span class="mini-tag">Swapped</span>`
+          : (item.isExtra ? `<span class="mini-tag mini-tag-extra">Added</span>` : "");
+
         const timerBtn = (!isPast && item.timer)
-          ? `<div class="timer-row"><button class="timer-btn" data-item-id="${item.id}" data-sec="${item.timer}" onclick="startGlobalTimer(${item.timer}, '${formatPresetLabel(item.timer)}', '${item.id}')">⏱ ${formatPresetLabel(item.timer)}</button></div>`
+          ? `<button class="timer-btn" data-timer-key="${panelKey}" data-sec="${item.timer}" onclick="startGlobalTimer(${item.timer}, '${formatPresetLabel(item.timer)}', '${panelKey}')">⏱ ${formatPresetLabel(item.timer)}</button>`
           : "";
+        const det = EXERCISE_DETAILS[item.id];
+        const detailBtn = det
+          ? `<button class="detail-btn" type="button" onclick="toggleExerciseDetail('${panelKey}', this)">ⓘ Details</button>`
+          : "";
+        const swapBtn = (!isPast && !item.isExtra)
+          ? `<button class="swap-btn" type="button" onclick="toggleExerciseSwapPanel('${panelKey}', this)">⇄ Swap</button>`
+          : "";
+        const removeBtn = (!isPast && item.isExtra)
+          ? `<button class="remove-ex-btn" type="button" onclick="removeExtraExercise(${item.extraIdx})">✕ Remove</button>`
+          : "";
+
+        const detailPanel = det
+          ? `<div class="ex-detail-panel" id="detail-panel-${panelKey}">
+               <div class="detail-row"><strong>Form & Setup:</strong> ${det.form}</div>
+               <div class="detail-row"><span class="safeguard-pill">Left-Foot Safeguard</span><br>${det.safeguard}</div>
+               <div class="detail-row"><strong>Why It's Here:</strong> ${det.purpose}</div>
+             </div>`
+          : "";
+
+        const swapPanel = (!isPast && !item.isExtra)
+          ? `<div class="ex-swap-panel" id="swap-panel-${panelKey}">
+               <select id="swap-select-slot-${item.slotIdx}">${buildExerciseOptionsHtml(item.id)}</select>
+               <div class="ex-swap-actions">
+                 <button class="btn btn-accent btn-sm" style="flex:1;" onclick="applyExerciseSwap(${item.slotIdx})">Replace Exercise</button>
+                 ${item.isSwapped ? `<button class="btn btn-secondary btn-sm" onclick="restoreExerciseSlot(${item.slotIdx})">Restore</button>` : ""}
+               </div>
+             </div>`
+          : "";
+
+        const actionRow = (timerBtn || detailBtn || swapBtn || removeBtn)
+          ? `<div class="timer-row">${timerBtn}${detailBtn}${swapBtn}${removeBtn}</div>`
+          : "";
+
         const div = document.createElement("div");
         div.className = "exercise-item";
         div.innerHTML = `
           <input type="checkbox" ${checked ? "checked" : ""} ${isPast ? "disabled" : ""} onchange="toggleCheck('${keyPrefix + item.id}', this.checked)" />
           <div class="ex-body">
-            <div class="ex-title">${item.name}</div>
+            <div class="ex-title"><span>${item.name}</span>${tagHtml}</div>
             <div class="ex-meta">${item.meta}</div>
-            ${timerBtn}
+            ${actionRow}
+            ${swapPanel}
+            ${detailPanel}
             <input class="ex-note" type="text" placeholder="${isPast ? 'No note saved for this day' : 'Log weight / output / notes for this day...'}" value="${note.replace(/"/g, '&quot;')}" ${isPast ? "disabled" : ""} oninput="saveExerciseNote('${selectedDateStr}', '${item.id}', this.value)" />
           </div>`;
         container.appendChild(div);
       });
 
       const compBadge = document.getElementById("completion-badge");
-      compBadge.textContent = `${doneCount}/${plan.items.length}`;
-      compBadge.className = doneCount === plan.items.length && plan.items.length > 0 ? "badge badge-ok" : "badge badge-muted";
+      compBadge.textContent = `${doneCount}/${items.length}`;
+      compBadge.className = doneCount === items.length && items.length > 0 ? "badge badge-ok" : "badge badge-muted";
 
       document.getElementById("today-actions-area").style.display = isPast ? "none" : "block";
       document.getElementById("quick-timer-card").style.display = isPast ? "none" : "block";
-      if (!isPast) populateSwapDropdown();
+      if (!isPast) {
+        populateAddExerciseDropdown();
+        populateSwapDropdown();
+      }
     }
 
     function toggleCheck(key, isChecked) {
@@ -1004,8 +1405,9 @@
         const dStr = addDays(todayStr, i);
         const dObj = parseLocalDate(dStr);
         const plan = getPlanForDate(dStr);
+        const items = getEffectiveDayItems(dStr);
         const keyPrefix = "ffr_" + dStr + "_";
-        const doneCount = plan.items.filter(it => localStorage.getItem(keyPrefix + it.id) === "1").length;
+        const doneCount = items.filter(it => localStorage.getItem(keyPrefix + it.id) === "1").length;
         const label = dObj.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
 
         const card = document.createElement("div");
@@ -1013,7 +1415,7 @@
         card.innerHTML = `
           <div class="upcoming-head">
             <span class="history-card-date">${label}</span>
-            <span class="badge ${doneCount === plan.items.length ? 'badge-ok' : 'badge-muted'}">${doneCount}/${plan.items.length}</span>
+            <span class="badge ${doneCount === items.length ? 'badge-ok' : 'badge-muted'}">${doneCount}/${items.length}</span>
           </div>
           <div class="history-card-title">${plan.title}</div>
           <div class="upcoming-actions">
@@ -1046,8 +1448,9 @@
       el.innerHTML = dates.map(dStr => {
         const dObj = parseLocalDate(dStr);
         const plan = getPlanForDate(dStr);
+        const items = getEffectiveDayItems(dStr);
         const keyPrefix = "ffr_" + dStr + "_";
-        const doneCount = plan.items.filter(it => localStorage.getItem(keyPrefix + it.id) === "1").length;
+        const doneCount = items.filter(it => localStorage.getItem(keyPrefix + it.id) === "1").length;
         const isToday = dStr === todayStr;
         const formatted = dObj.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" });
         const localeDate = dObj.toLocaleDateString();
@@ -1057,47 +1460,12 @@
           <div class="history-card" onclick="openDate('${dStr}')">
             <div class="history-card-head">
               <span class="history-card-date">${formatted}${isToday ? " (Today)" : ""}</span>
-              <span class="badge ${doneCount === plan.items.length ? 'badge-ok' : 'badge-muted'}">${doneCount}/${plan.items.length} done</span>
+              <span class="badge ${doneCount === items.length ? 'badge-ok' : 'badge-muted'}">${doneCount}/${items.length} done</span>
             </div>
             <div class="history-card-title">${plan.title}</div>
             ${matchingLog ? `<div class="history-card-meta">Pain: <strong>${matchingLog.pain}/10</strong> • Swelling: <strong>${matchingLog.swelling}</strong>${matchingLog.note ? " — " + matchingLog.note : ""}</div>` : ""}
           </div>`;
       }).join("");
-    }
-
-    function previewClearancePresetNote() {
-      const st = document.getElementById("clearance-select").value;
-      const preset = CLEARANCE_PRESETS[st];
-      if (preset) document.getElementById("clearance-note-input").placeholder = preset.defaultNote;
-    }
-
-    function saveClearance() {
-      const st = document.getElementById("clearance-select").value;
-      const customNote = document.getElementById("clearance-note-input").value.trim();
-      localStorage.setItem("ffr_clearance_status", st);
-      if (customNote) localStorage.setItem("ffr_clearance_note", customNote);
-      else localStorage.removeItem("ffr_clearance_note");
-      loadClearance();
-      alert("Clearance status, banner, and daily safeguards updated!");
-    }
-
-    function loadClearance() {
-      const st = localStorage.getItem("ffr_clearance_status") || "Pending Appointment";
-      const preset = CLEARANCE_PRESETS[st] || CLEARANCE_PRESETS["Pending Appointment"];
-      const savedNote = localStorage.getItem("ffr_clearance_note");
-      const displayNote = savedNote ? savedNote : preset.defaultNote;
-
-      const bannerEl = document.getElementById("clearance-banner");
-      bannerEl.className = preset.bannerClass;
-      document.getElementById("status-text").textContent = st;
-      document.getElementById("status-note").textContent = displayNote;
-
-      const sgEl = document.getElementById("dynamic-safeguard");
-      sgEl.className = preset.safeguardClass;
-      sgEl.innerHTML = preset.safeguardHtml;
-
-      document.getElementById("clearance-select").value = st;
-      document.getElementById("clearance-note-input").placeholder = preset.defaultNote;
     }
 
     function saveCheckIn() {
@@ -1131,7 +1499,10 @@
       if (name === "tracker") renderTrendChart();
     }
 
-    loadClearance();
+    // Clear obsolete boot/clearance keys if present (workout logs, checkmarks, and notes stay untouched)
+    localStorage.removeItem("ffr_clearance_status");
+    localStorage.removeItem("ffr_clearance_note");
+
     renderCheckInPrompt();
     renderSelectedDay();
     renderNext5Days();

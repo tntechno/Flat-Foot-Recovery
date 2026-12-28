@@ -2,6 +2,7 @@
 
 **Program Window:** Dec 17, 2026 – Apr 7, 2027 (Post-Op Weeks 11–26)  
 **Surgical Side:** Left foot (reconstructed flat foot)  
+**Status:** Boot off — cleared by doctor to proceed (2026-12-27)  
 **Target Sports:** Tennis (light hitting Apr 2027, match play Jun–Jul 2027) & Alpine Skiing (Dec 2027)  
 **Live App:** `https://tntechno.github.io/Flat-Foot-Recovery/`  
 **Repository:** `tntechno/Flat-Foot-Recovery`
@@ -15,16 +16,15 @@
 - **2026-12-17 — App Upgrade (v3 / P1 Complete):** Shipped Dynamic Phase-Aware Exercises, Per-Day Weight & Note Snapshots, and Clearance Preset Sync.
 - **2026-12-17 — App Upgrade (v4 / P2 Chart + All P3 Complete):** Shipped 14-Day Pain & Swelling Trend Chart, Built-In Hold/Rest Timer, Weekly Adherence Summary, and Auto-Advance Check-In Prompt.
 - **2026-12-17 — App Upgrade (v5 / Visual Timer Option C):** Added smooth horizontal progress bar, live inline button countdowns, and removed idle helper text.
-- **2026-12-17 — App Upgrade (v6 / Clean Timer Buttons):** Stripped descriptions from timer preset buttons (`5s`, `30s`, `45s`, `60s`, `Stop`).
-- **2026-12-17 — App Upgrade (v7 / Suggested Exercise Times + Audio Chime):** Archived v6 files to `backup/` first, then shipped:
-  1. **Suggested Times on Every Exercise** across Phases 1–4 (`meta` text + inline `⏱` timer button for rest, holds, or cardio duration).
-  2. **Dynamic Timer Presets** matching the selected day's exact suggested times (`5s`, `30s`, `45s`, `60s`, `90s`, `4m`, `20m`, `30m`, etc.).
-  3. **Audio "End of Time" Chime** via offline Web Audio API (3-tone chime when countdown reaches `DONE`, paired with vibration).
+- **2026-12-17 — App Upgrade (v6 / Clean Timer Buttons):** Stripped descriptions from timer preset buttons.
+- **2026-12-17 — App Upgrade (v7 / Suggested Exercise Times + Audio Chime):** Added suggested times across Phases 1–4, synced timer presets, and offline Web Audio API end-of-time chime.
+- **2026-12-27 — App Upgrade (v8 / Expandable Exercise Details):** Added expandable **`ⓘ Details`** button on every exercise across Phases 1–4.
+- **2026-12-27 — App Upgrade (v9 / Per-Exercise Swap & Add Any Exercise — Option B):** Added **`⇄ Swap`** button on every exercise across all 4 phases and **`+ Add`** picker.
+- **2026-12-27 — App Upgrade (v10 / Boot Off — Clearance Controls Removed):** Archived v9 files to `backup/` first, then removed the top Dec 21 clearance banner, the clearance selection dropdown card in **Track**, and pre-clearance boot/loosened-cleat criteria across exercise details and Targets.
 
 ---
 
 ## Upcoming Milestones
-- [ ] **2026-12-21 (Mon, Wk 11):** Surgeon boot-removal & rotational clearance check. Log update using Clearance Preset Sync in **Track** tab.
 - [ ] **2027-01-13 (End of Phase 1):** Confirm 0–2/10 pain and minimal next-morning swelling.
 - [ ] **2027-02-11 (Phase 3 Start, Wk 19):** Orbea E-Bike smooth off-road rides.
 - [ ] **2027-04-07 – 2027-04-21 (~6 mo):** Light tennis hitting (no hard sprints).
