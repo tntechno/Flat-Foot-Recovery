@@ -55,6 +55,7 @@
     .swap-btn { background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE; border-radius: 6px; padding: 5px 10px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
     .swap-btn.open { background: #1D4ED8; color: #fff; border-color: #1D4ED8; }
     .remove-ex-btn { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; border-radius: 6px; padding: 5px 9px; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .ex-search-input { width: 100%; padding: 6px 9px; border: 1px solid #CBD5E1; border-radius: 6px; font-size: 0.8rem; background: #fff; margin-bottom: 6px; }
     .ex-swap-panel { display: none; margin-top: 8px; background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 8px; padding: 8px 10px; }
     .ex-swap-panel.open { display: block; }
     .ex-swap-panel select { font-size: 0.8rem; padding: 6px 8px; margin-bottom: 6px; }
@@ -83,7 +84,7 @@
     .view { display: none; }
     .view.active { display: block; }
     label.field-label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--primary); margin: 8px 0 4px; }
-    select, input[type="text"], input[type="number"], textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.88rem; background: #fff; }
+    select, input[type="text"], input[type="search"], input[type="number"], textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.88rem; background: #fff; }
     button.btn { background: var(--primary); color: #fff; border: none; padding: 10px 14px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; cursor: pointer; width: 100%; margin-top: 10px; }
     button.btn-secondary { background: #E2E8F0; color: var(--text); }
     button.btn-accent { background: var(--accent); color: #fff; }
@@ -173,7 +174,8 @@
         <div id="today-actions-area">
           <hr class="section-divider" />
           <label class="field-label" style="margin-top:2px;">Add Any Exercise to This Day</label>
-          <div class="swap-row" style="margin-top:4px;">
+          <input type="search" class="ex-search-input" id="add-exercise-search" placeholder="Search exercises (e.g., treadmill, bike, leg)…" oninput="filterAddExerciseDropdown(this.value)" />
+          <div class="swap-row" style="margin-top:0;">
             <select id="add-exercise-select"></select>
             <button class="btn btn-accent btn-sm" onclick="addExtraExercise()">+ Add</button>
           </div>
@@ -219,7 +221,7 @@
       <div class="card">
         <h2>Phase 1: Foundation & Hypertrophy <span class="badge">Wks 11–14</span></h2>
         <p class="small"><strong>Dec 17, 2026 – Jan 13, 2027</strong></p>
-        <p style="font-size:0.84rem; margin-top:6px;">• Air Bike (flat pedals): 20–30 min Zone 2<br>• Peloton (seated): 30–40 min<br>• Leg Press (3×10–12), Leg Ext/Curl (3×12–15), Hip Abd/Add (3×12–15)<br>• Seated Calf Raise + Left Short-Foot holds (2×10)</p>
+        <p style="font-size:0.84rem; margin-top:6px;">• Air Bike (flat pedals): 20–30 min Zone 2<br>• Peloton (seated): 30–40 min<br>• Treadmill Walk (flat / 1–3% incline): 20–30 min Zone 2<br>• Leg Press (3×10–12), Leg Ext/Curl (3×12–15), Hip Abd/Add (3×12–15)<br>• Seated Calf Raise + Left Short-Foot holds (2×10)</p>
       </div>
       <div class="card">
         <h2>Phase 2: Load & Arch Strength <span class="badge badge-muted">Wks 15–18</span></h2>
@@ -243,7 +245,7 @@
       <div class="card">
         <h2>Weekly Training Rhythm</h2>
         <div class="timeline-item"><div class="timeline-date">Monday • Commercial Gym</div>Lower Strength A (Phase-adjusted strength & arch work)</div>
-        <div class="timeline-item"><div class="timeline-date">Tuesday • Home</div>Air Bike / Peloton (Zone 2 base → intervals) + Rotational Core</div>
+        <div class="timeline-item"><div class="timeline-date">Tuesday • Home</div>Air Bike / Peloton / Treadmill (Zone 2 base → intervals) + Core</div>
         <div class="timeline-item"><div class="timeline-date">Wednesday • Home / Gym</div>Upper Body (tennis shoulder/back) + Left Ankle ROM</div>
         <div class="timeline-item"><div class="timeline-date">Thursday • Commercial Gym</div>Lower Strength B (Unilateral left-first, balance/power)</div>
         <div class="timeline-item"><div class="timeline-date">Friday • Home / Outdoors</div>Peloton / Air Bike Tempo (or Orbea E-Bike in Phase 3+)</div>
@@ -258,8 +260,8 @@
         <h2>Daily Pain Check-In</h2>
         <label class="field-label">Pain (0–10)</label>
         <input type="number" id="log-pain" min="0" max="10" value="1" />
-        <label class="field-label">Notes (Peloton output, weights, foot feel)</label>
-        <input type="text" id="log-note" placeholder="e.g., 30 min Air Bike, felt strong" />
+        <label class="field-label">Notes (Peloton output, treadmill speed, weights, foot feel)</label>
+        <input type="text" id="log-note" placeholder="e.g., 25 min treadmill walk, felt strong" />
         <button class="btn" onclick="saveCheckIn()">Save Daily Check-In</button>
       </div>
 
@@ -284,7 +286,7 @@
     <div id="view-targets" class="view">
       <div class="card">
         <h2>Return-to-Sport Calendar Targets</h2>
-        <div class="timeline-item"><div class="timeline-date">Dec 17, 2026 – Jan 13, 2027</div>Air Bike (flat pedals) & Seated Peloton Base</div>
+        <div class="timeline-item"><div class="timeline-date">Dec 17, 2026 – Jan 13, 2027</div>Air Bike (flat pedals), Treadmill Walk & Seated Peloton Base</div>
         <div class="timeline-item"><div class="timeline-date">Feb 11, 2027 (Week 19 / ~4.5 mo)</div>Orbea E-Bike Smooth Off-Road Trails (Eco/Trail assist)</div>
         <div class="timeline-item"><div class="timeline-date">Apr 7 – Apr 21, 2027 (~6 mo)</div>Light Tennis Hitting (controlled rallying, no hard sprints)</div>
         <div class="timeline-item"><div class="timeline-date">Jun 15 – Jul 15, 2027 (Months 8–9)</div>Competitive Tennis Match Play</div>
@@ -307,6 +309,11 @@
     const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
     const EXERCISE_DETAILS = {
+      treadmill_walk: {
+        form: "Walk with a smooth heel-to-toe roll and natural arm swing at a comfortable brisk pace (0–3% incline). Avoid hanging onto the rails—lower the speed or incline if needed.",
+        safeguard: "Keep discomfort ≤ 2/10 and watch for any limping or guarding on the left side. Stick to walking rather than running unless specifically cleared.",
+        purpose: "Builds weight-bearing endurance, gait symmetry, and aerobic conditioning for tennis and trail walking."
+      },
       leg_press: {
         form: "Place feet shoulder-width apart high-to-middle on the sled. Lower smoothly for 3 seconds until knees reach ~90°, then drive through your heels and midfoot without locking out.",
         safeguard: "Keep your left foot flat against the plate—avoid pushing strictly through the forefoot/toes if the arch feels tender.",
@@ -689,6 +696,17 @@
       }
     };
 
+    // Standalone library exercises available in Swap & Add dropdowns
+    const EXTRA_LIBRARY_EXERCISES = [
+      {
+        id: "treadmill_walk",
+        name: "Treadmill Walk / Incline",
+        meta: "20–30 min • Zone 2, brisk walk (0–3% incline)",
+        timer: 1200,
+        phase: 1
+      }
+    ];
+
     // Build flat exercise library lookup (ALL_EXERCISES)
     const ALL_EXERCISES = {};
     [1, 2, 3, 4].forEach(pNum => {
@@ -699,6 +717,9 @@
           }
         });
       });
+    });
+    EXTRA_LIBRARY_EXERCISES.forEach(item => {
+      ALL_EXERCISES[item.id] = { ...item };
     });
 
     // Clean, de-duplicated, category-organized exercise catalog for Swap & Add dropdowns
@@ -735,7 +756,7 @@
         ]
       },
       {
-        label: "Cardio — Indoor & Outdoor Cycling",
+        label: "Cardio — Cycling & Treadmill",
         items: [
           { id: "cardio_z2", label: "Air Bike or Seated Peloton (Zone 2)" },
           { id: "p2_air_surges", label: "Air Bike Steady + Surges (P2)" },
@@ -745,7 +766,8 @@
           { id: "p3_peloton_climb", label: "Peloton Seated Power Climbs (P3)" },
           { id: "tempo_ride", label: "Peloton / Air Bike Tempo (Zone 2–3)" },
           { id: "p4_cardio", label: "Progressive Zone 3–4 Conditioning (P4)" },
-          { id: "circuit_ride", label: "Steady Endurance Ride" }
+          { id: "circuit_ride", label: "Steady Endurance Ride" },
+          { id: "treadmill_walk", label: "Treadmill Walk / Incline" }
         ]
       },
       {
@@ -769,19 +791,51 @@
       }
     ];
 
-    function buildExerciseOptionsHtml(selectedId) {
-      let html = ORGANIZED_EXERCISE_GROUPS.map(group => {
-        const opts = group.items.map(entry =>
-          `<option value="${entry.id}" ${entry.id === selectedId ? "selected" : ""}>${entry.label}</option>`
-        ).join("");
-        return `<optgroup label="${group.label}">${opts}</optgroup>`;
-      }).join("");
+    function buildExerciseOptionsHtml(selectedId, query) {
+      const q = (query || "").trim().toLowerCase();
+      let html = "";
+      let matchCount = 0;
 
-      const inGroups = ORGANIZED_EXERCISE_GROUPS.some(g => g.items.some(e => e.id === selectedId));
-      if (selectedId && ALL_EXERCISES[selectedId] && !inGroups) {
-        html = `<optgroup label="Current Exercise"><option value="${selectedId}" selected>${ALL_EXERCISES[selectedId].name}</option></optgroup>` + html;
+      ORGANIZED_EXERCISE_GROUPS.forEach(group => {
+        const filtered = q
+          ? group.items.filter(entry =>
+              entry.label.toLowerCase().includes(q) ||
+              group.label.toLowerCase().includes(q)
+            )
+          : group.items;
+
+        if (filtered.length > 0) {
+          matchCount += filtered.length;
+          const opts = filtered.map(entry =>
+            `<option value="${entry.id}" ${entry.id === selectedId ? "selected" : ""}>${entry.label}</option>`
+          ).join("");
+          html += `<optgroup label="${group.label}">${opts}</optgroup>`;
+        }
+      });
+
+      if (!q) {
+        const inGroups = ORGANIZED_EXERCISE_GROUPS.some(g => g.items.some(e => e.id === selectedId));
+        if (selectedId && ALL_EXERCISES[selectedId] && !inGroups) {
+          html = `<optgroup label="Current Exercise"><option value="${selectedId}" selected>${ALL_EXERCISES[selectedId].name}</option></optgroup>` + html;
+        }
+      }
+
+      if (matchCount === 0 && q) {
+        html = `<option value="" disabled selected>No exercises match "${q.replace(/"/g, '&quot;')}"</option>`;
       }
       return html;
+    }
+
+    function filterAddExerciseDropdown(query) {
+      const sel = document.getElementById("add-exercise-select");
+      if (!sel) return;
+      sel.innerHTML = buildExerciseOptionsHtml("", query);
+    }
+
+    function filterSwapExerciseDropdown(slotIdx, currentId, query) {
+      const sel = document.getElementById(`swap-select-slot-${slotIdx}`);
+      if (!sel) return;
+      sel.innerHTML = buildExerciseOptionsHtml(currentId, query);
     }
 
     function formatPresetLabel(sec) {
@@ -921,7 +975,7 @@
 
     function applyExerciseSwap(slotIdx) {
       const sel = document.getElementById(`swap-select-slot-${slotIdx}`);
-      if (!sel) return;
+      if (!sel || !sel.value) return;
       const newId = sel.value;
       const map = getExerciseSwapsMap();
       if (!map[selectedDateStr]) map[selectedDateStr] = {};
@@ -957,6 +1011,8 @@
       if (!map[selectedDateStr]) map[selectedDateStr] = [];
       map[selectedDateStr].push(sel.value);
       saveExerciseExtrasMap(map);
+      const searchEl = document.getElementById("add-exercise-search");
+      if (searchEl) searchEl.value = "";
       renderSelectedDay();
       renderNext5Days();
       renderWeeklyAdherence();
@@ -975,8 +1031,9 @@
 
     function populateAddExerciseDropdown() {
       const sel = document.getElementById("add-exercise-select");
+      const searchEl = document.getElementById("add-exercise-search");
       if (!sel) return;
-      sel.innerHTML = buildExerciseOptionsHtml("");
+      sel.innerHTML = buildExerciseOptionsHtml("", searchEl ? searchEl.value : "");
     }
 
     // Web Audio API "End of Time" Chime
@@ -1380,7 +1437,8 @@
 
         const swapPanel = (!isPast && !item.isExtra)
           ? `<div class="ex-swap-panel" id="swap-panel-${panelKey}">
-               <select id="swap-select-slot-${item.slotIdx}">${buildExerciseOptionsHtml(item.id)}</select>
+               <input type="search" class="ex-search-input" placeholder="Search exercises…" oninput="filterSwapExerciseDropdown(${item.slotIdx}, '${item.id}', this.value)" />
+               <select id="swap-select-slot-${item.slotIdx}">${buildExerciseOptionsHtml(item.id, "")}</select>
                <div class="ex-swap-actions">
                  <button class="btn btn-accent btn-sm" style="flex:1;" onclick="applyExerciseSwap(${item.slotIdx})">Replace Exercise</button>
                  ${item.isSwapped ? `<button class="btn btn-secondary btn-sm" onclick="restoreExerciseSlot(${item.slotIdx})">Restore</button>` : ""}

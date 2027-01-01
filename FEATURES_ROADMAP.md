@@ -4,11 +4,15 @@ Ideas and potential enhancements for `index.html` (`tntechno/Flat-Foot-Recovery`
 
 ---
 
+## Shipped (v13 — 2026-12-31 • Treadmill + Searchable Exercises)
+- [x] **Treadmill Walk / Incline Added:** Added `treadmill_walk` (20–30 min Zone 2, 0–3% incline, `20m` timer) to **Cardio — Cycling & Treadmill** with full **`ⓘ Details`** form/safeguard cues.
+- [x] **Searchable Exercise Lists:** Live search filter boxes added above **`+ Add`** and inside every **`⇄ Swap`** panel to instantly filter exercises by name or category.
+
 ## Shipped (v12 — 2026-12-28 • Removed Swollen Foot Tracking)
-- [x] **Swelling Tracking Removed:** Removed the *Morning Swelling* dropdown from the **Track** check-in form, removed the swelling series/legend from the 14-day trend chart, and cleaned up swelling copy in the prompt banner, History cards, safeguards, and exercise details. Pain (0–10) tracking remains active.
+- [x] **Swelling Tracking Removed:** Pain (0–10) tracking remains active.
 
 ## Shipped (v11 — 2026-12-28 • Organized Swap & Add Exercise List)
-- [x] **Category-Organized, De-Duplicated Exercise Dropdowns:** Both **`⇄ Swap`** and **`+ Add`** group unique exercises alphabetically under 5 categories.
+- [x] **Category-Organized, De-Duplicated Exercise Dropdowns.**
 
 ## Shipped (v10 — 2026-12-27 • Boot Off / Clearance Controls Removed)
 - [x] **Removed Boot & Clearance UI/Criteria** and cleaned obsolete `localStorage` keys.
@@ -20,7 +24,7 @@ Ideas and potential enhancements for `index.html` (`tntechno/Flat-Foot-Recovery`
 - [x] **Expandable Exercise Details (`ⓘ Details`)** across Phases 1–4.
 
 ## Shipped (v7 — 2026-12-17 • Suggested Times + Audio Chime)
-- [x] **Suggested Times on Every Exercise**, **Synced Timer Presets**, & **Audio "End of Time" Chime**.
+- [x] **Suggested Times**, **Synced Timer Presets**, & **Audio "End of Time" Chime**.
 
 ## Shipped (v6 — 2026-12-17 • Clean Timer Buttons)
 - [x] **Clean Timer Button Labels**.

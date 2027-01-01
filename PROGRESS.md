@@ -22,7 +22,10 @@
 - **2026-12-27 — App Upgrade (v9 / Per-Exercise Swap & Add Any Exercise — Option B):** Added **`⇄ Swap`** button on every exercise across all 4 phases and **`+ Add`** picker.
 - **2026-12-27 — App Upgrade (v10 / Boot Off — Clearance Controls Removed):** Removed the top Dec 21 clearance banner, the clearance selection dropdown card in **Track**, and pre-clearance boot/loosened-cleat criteria.
 - **2026-12-28 — App Upgrade (v11 / Organized Swap & Add Exercise List):** Reorganized **`⇄ Swap`** and **`+ Add`** dropdowns into 5 clean, de-duplicated, alphabetically sorted categories.
-- **2026-12-28 — App Upgrade (v12 / Removed Swollen Foot Tracking):** Archived v11 files to `backup/` first, then removed all swelling tracking inputs, chart line/legend, prompt text, and copy references. **Daily Pain Check-In** and **Pain Trend** chart remain active.
+- **2026-12-28 — App Upgrade (v12 / Removed Swollen Foot Tracking):** Removed all swelling tracking inputs, chart line/legend, prompt text, and copy references.
+- **2026-12-31 — App Upgrade (v13 / Treadmill + Searchable Exercises):** Archived v12 files to `backup/` first, then shipped:
+  1. **Treadmill Walk / Incline (`treadmill_walk`)** added to the Cardio library (`Cardio — Cycling & Treadmill`) with a 20m default timer, full **`ⓘ Details`** card (form, left-foot safeguard, purpose), and notes in **Phases / Targets / Week**.
+  2. **Searchable Exercise Pickers** added above both the **`+ Add`** exercise dropdown and inside every inline **`⇄ Swap`** panel for instant filtering across exercise names and categories.
 
 ---
 
